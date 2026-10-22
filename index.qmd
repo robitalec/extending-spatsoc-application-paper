@@ -879,7 +879,7 @@ Dyadic fusion events, or temporal periods where two individuals are within a giv
 threshold distance from each other, can be identified using `fusion_id()`
 ([Figure @fig-fusion]). Given the variability in defining dyadic fission-fusion
 dynamics in the literature ([@suptbl-defn-fission]), the `fusion_id()` function
-flexibly allows users to use specific thresholds and definitions that match
+flexibly allows users to set specific thresholds and definitions that match
 their study species and research questions. This will also allow users to easily
 compare their results to previously published work by using the same thresholds
 and definitions. The `threshold` argument defines the spatial distance threshold
