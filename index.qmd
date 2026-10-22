@@ -981,29 +981,37 @@ directional correlation delay time for the focal individual (ID1) at each time
 step [@Quera_2023].
 
 ```{r}
-#| label: calc-edge-delay
-#| eval: false
-#| echo: true
-
-# Measure directional correlation delay
-delay <- edge_delay(
-  edges = fusion_events,
-  DT = DT,
-  window = 3,
-  id = id
-)
-```
-
-```{r}
 #| label: calc-leader-delay
 #| eval: false
 #| echo: true
 
-# Measure mean directional correlation delay
-leader_delay <- leader_edge_delay(
-  delay,
-  threshold = 0.5
+# Measure global directional correlation delay
+leader_delay <- leader_direction_delay(
+  edges = fusion_events,
+  DT = DT,
+  window = 3,
+  id = id,
+  min_nobs = 2
 )
+```
+
+```{r}
+#| label: calc-edge-delay
+#| eval: false
+#| echo: true
+
+# Measure momentary directional correlation delay
+delay <- edge_delay(
+  edges = fusion_events,
+  DT = DT,
+  window = 3,
+  id = id,
+  min_nobs = 2
+)
+
+# Calculate momentary leadership index
+delay[, momentary_leadership_index := mean(direction_delay), 
+      by = .(ID1, timegroup)]
 ```
 
 ![A) Example directional correlation delay for focal individual 'C' (ID1) and
