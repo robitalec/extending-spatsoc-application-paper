@@ -547,7 +547,17 @@ Building on these, {spatsoc}'s new functions provide more detailed measures of
 an individual's behaviour with respect to their conspecifics. We aim to provide
 users with accessible, flexible functions that will help to identify
 leader-follower patterns, fission-fusion dynamics and potentially dominance
-behaviours from animal telemetry data in their ecological systems.
+behaviours from animal telemetry data in their ecological systems. Sufficient
+data quality and resolution are a continued consideration when determining if a
+particular data set is suited to the new functions in {spatsoc}. For example,
+the directional correlation delay functions `leader_direction_delay` and
+`edge_delay` depend on a sufficiently high temporal resolution to capture
+correlations in lagged movement directions between individuals that are
+biologically relevant. While the example data used in the case study may not be
+sufficient for biological interpretation for all functions, it is used for
+illustrative purposes due to its accessibility in the package. We refer users to
+the references accompanying each function for more details on ensuring their
+data is appropriate.
 
 ## Position within groups
 
