@@ -945,22 +945,40 @@ is NA).](graphics/fig_fusion_events.png){#fig-fusion}
 
 ## Directional correlation delay
 
-The directional correlation delay [@Nagy_2010], or the temporal delay at which
-two individual's movement directions are most similar, can be measured using
-`edge_delay()` ([Figure @fig-edge-delay]). The function measures the similarity
-of movement directions of the focal individual at time $t_{0}$ and the movement
-direction's of a neighbour within a specified temporal window (e.g.
-$t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}$). The temporal delay is the difference in
-time where the neighbour's movement directions are most similar to the focal
-individual's. The directional correlation delay ranges from negative values
-indicating the focal individual's direction is most similar to the neighbour's
-previous movement direction to positive values indicating the focal individual's
-direction is most similar to the neighbour's future movement direction. The
-directional correlation delay can be aggregated to determine mean directional
-correlation delay using `leader_edge_delay()`. The mean directional correlation
-delay can be used to measure leadership patterns and generate hierarchical
-leadership networks depending on the study system
-[@Nagy_2010; @Flack_2013; @Nagy_2013; @Quera_2023; @Akos_2014].
+The directional correlation delay can be calculated with
+`leader_direction_delay()` to measure the correlation between movement
+directions of a focal individual and a neighbour within a specified temporal
+window [@Nagy_2010]. The directional correlation delay time represents the delay
+that maximizes the mean directional correlation delay across the sampling
+period. The delay time can be used to indicate if an individual is leading their
+neighbour (where the delay time is positive) or following their neighbour (where
+the delay time is negative). The `window` argument controls the number of time
+steps around the focal time (e.g. `window = 2` defines the window to include
+$t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}$). The `min_nobs` argument sets the minimum
+number of valid observations for the focal individual in the temporal window
+required for each focal observation. The `splitBy` argument is used to define
+sampling periods within which the directional correlation delay and delay time
+are calculated.  `leader_direction_delay()` uses the fusion events defined with
+`fusion_id()` to ensure that dyads are within a minimum distance for a specified
+minimum number of timesteps. The mean directional correlation delay is
+calculated across all fusion events in the sampling period for each dyad and
+delay time defined by the `window` argument. The directional correlation delay
+time can be used to measure leadership patterns and generate hierarchical
+leadership networks depending on the study system [@Nagy_2010;
+@Flack_2013; @Nagy_2013; @Akos_2014].
+
+The momentary directional correlation delay is adapted from the global
+directional correlation delay [@Quera_2023] and can be measured with
+`edge_delay()`. In contrast to the global directional correlation delay defined
+by @Nagy_2010, @Quera_2023 define a momentary leadership index that uses the
+correlation between movement directions within dyads at each time step. The
+`edge_delay()` function uses the fusion events defined with `fusion_id()` like
+`leader_direction_delay()` and returns the momentary directional correlation
+delay time that maximizes the directional correlation delay at each time step.
+The `window` and `min_nobs` arguments are shared with
+`leader_direction_delay()`. The momentary leadership index is the mean
+directional correlation delay time for the focal individual (ID1) at each time
+step [@Quera_2023].
 
 ```{r}
 #| label: calc-edge-delay
