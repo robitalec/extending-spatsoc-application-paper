@@ -354,8 +354,8 @@ targets_figures <- c(
     format = 'file'
   ),
   tar_target(
-    fig_edge_delay,
-    plot_edge_delay(delay_edges, delay_leaders, step_directions),
+    fig_delay,
+    plot_delay(delay_edges, delay_leaders, step_directions),
     format = 'file'
   ),
   tar_target(
