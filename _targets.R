@@ -51,8 +51,9 @@ n_min_length <- 3
 n_max_missing <- 1
 allow_split <- TRUE
 
-# edge_delay
+# leader_direction_delay, edge_delay
 window <- 3
+min_nobs <- 2
 
 # edge_zones
 zone_thresholds <- c(10, 25, 50)
@@ -238,17 +239,22 @@ targets_intragroup_dynamics <- c(
       edges = id_fusions,
       DT = step_directions,
       window = window,
-      id = id
+      id = id,
+      min_nobs = min_nobs
     ),
     description = 'edge_delay()'
   ),
 
   tar_target(
     delay_leaders,
-    leader_edge_delay(
-      edges = delay_edges
+    leader_direction_delay(
+      edges = id_fusions,
+      DT = step_directions,
+      window = window,
+      id = id,
+      min_nobs = min_nobs
     ),
-    description = 'leader_edge_delay()'
+    description = 'leader_direction_delay()'
   ),
 
   tar_target(
