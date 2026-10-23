@@ -12,14 +12,16 @@ plot_delay <- function(edges, leaders, DT) {
     )
   ]
 
-  # 3, 591
-  bottom <- edges[fusionID == 591 & ID1 == 'E'][, .(
-    timegroup = .I,
-    ID1,
-    ID2,
-    direction_cor = round(direction_cor, digits = 4),
-    direction_delay
-  )]
+  bottom <- edges[fusionID == 591][
+    timegroup < median(timegroup),
+    .(
+      timegroup = timegroup - min(timegroup) + 1,
+      ID1,
+      ID2,
+      direction_cor = round(direction_cor, digits = 4),
+      direction_delay
+    )
+  ]
 
   g_top <- ggplot() +
     annotation_custom(
@@ -45,7 +47,7 @@ plot_delay <- function(edges, leaders, DT) {
     plot_annotation(tag_levels = tag_levels, tag_suffix = tag_suffix) #+
 
   ggsave(
-    file.path('graphics', 'fig_edge_delay.png'),
+    file.path('graphics', 'fig_delay.png'),
     g_out,
     width = 8,
     height = 6.5
