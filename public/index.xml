@@ -13,10 +13,10 @@ review</article-title>
         <contrib contrib-type="author" corresp="yes">
           <contrib-id contrib-id-type="orcid">0000-0002-4706-1762</contrib-id>
           <name>
-            <surname>Robitaille</surname>
-            <given-names>Alec L.</given-names>
+            <surname>author)</surname>
+            <given-names>Alec L. Robitaille</given-names>
           </name>
-          <string-name>Alec L. Robitaille</string-name>
+          <string-name>Alec L. Robitaille (corresponding author)</string-name>
           <email>robit.alec@gmail.com</email>
           <role vocab="https://credit.niso.org" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role>
           <role vocab="https://credit.niso.org" vocab-term="software" vocab-term-identifier="https://credit.niso.org/contributor-roles/software/">Software</role>
@@ -63,12 +63,14 @@ administration</role>
       <aff id="aff-1">
         <institution-wrap>
           <institution>Department of Biology, Memorial University of Newfoundland
-and Labrador</institution>
+and Labrador, St. John’s, Newfoundland and Labrador,
+Canada</institution>
         </institution-wrap>
       </aff>
       <aff id="aff-2">
         <institution-wrap>
-          <institution>University of Guelph</institution>
+          <institution>Department of Integrative Biology, University of Guelph,
+Guelph, Ontario, Canada</institution>
         </institution-wrap>
       </aff>
       <author-notes>
@@ -85,24 +87,23 @@ and Labrador</institution>
         <p>Beyond proximity-based social networks and home range overlap,
     animal telemetry data can also be used to measure intragroup social
     dynamics including individual position within groups, individual and
-    group level movement directions, leadership patterns and lagged
+    group-level movement directions, leadership patterns and lagged
     follower behaviours. We used a scoping review of literature across
     domains, including behavioural ecology, collective movement, and
     GISciences, to identify widely used metrics for measuring intragroup
-    social dynamics that are not openly available in the R programming
+    social dynamics not openly available in the R programming
     language.</p>
       </sec>
       <sec id="results">
         <title>1.2 Results</title>
         <p>The scoping review identified a series of metrics for measuring
-    intragroup social dynamics that were both commonly used in the
-    literature and not available in the R programming language at the
-    time of the review. We developed a suite of new functions for the R
-    package {spatsoc} to make these metrics readily available in the R
-    programming language for broader application across study species
-    and systems. We present a case study to illustrate these new
-    functions for measuring intragroup social dynamics with animal
-    telemetry data.</p>
+    intragroup social dynamics commonly used in the literature and not
+    available in the R programming language at the time of the review.
+    We developed a suite of new functions for the R package {spatsoc} to
+    make these metrics readily available in the R programming language
+    for broader application across study species and systems. We present
+    a case study to illustrate these new functions for measuring
+    intragroup social dynamics with animal telemetry data.</p>
       </sec>
       <sec id="conclusions">
         <title>1.3 Conclusions</title>
@@ -111,7 +112,7 @@ and Labrador</institution>
     multifaceted social behaviours in their study systems. Users can now
     start by detecting spatiotemporal groups and analysing social
     networks, then move to investigating the behaviours of individuals,
-    dyads and groups within animal social groups.</p>
+    dyads and groups within animal social populations.</p>
       </sec>
     </sec>
     <sec id="keywords">
@@ -122,14 +123,14 @@ and Labrador</institution>
     </sec>
     <sec id="background-1">
       <title>3. Background</title>
-      <p>Many facets of group living need to be considered to better measure
+      <p>Many facets of group living need to be considered to characterize
   animal social systems
   [<xref alt="1" rid="ref-King_2018" ref-type="bibr">1</xref>]. Beyond
-  associations, there are additional types of dyadic relationships
-  including genetic, affiliative, agonistic, and cooperative
-  [<xref alt="2" rid="ref-Farine_2015" ref-type="bibr">2</xref>]. There
-  are also interactions between spatial phenotypes, social phenotypes,
-  and environments
+  associations, additional types of dyadic relationships including
+  genetic, affiliative, agonistic, and cooperative
+  [<xref alt="2" rid="ref-Farine_2015" ref-type="bibr">2</xref>] and the
+  interactions between spatial phenotypes, social phenotypes, and
+  environments
   [<xref alt="3" rid="ref-Webber_2023" ref-type="bibr">3</xref>]. Using
   direct observations, researchers have studied intragroup social
   dynamics including social foraging
@@ -182,12 +183,12 @@ and Labrador</institution>
   Despite the substantive and varied applications of {spatsoc}, users
   lacked sufficient and accessible functionality for measuring the
   behaviour of individuals within social groups.</p>
-      <p>We first conducted a scoping review to identify metrics that were
-  applicable to spatiotemporal data, and focused on dyadic interactions,
-  leadership patterns, and dominance hierarchies. Of the resulting
-  metrics, we selected those with a high evidence of use, and lack of
-  availability in the R programming language, either through R packages
-  or supplemental materials in the literature. Here we present 18 new
+      <p>We first conducted a scoping review to identify metrics applicable
+  to spatiotemporal data focusing on dyadic interactions, leadership
+  patterns, and dominance hierarchies. Of the resulting metrics, we
+  selected those with a high evidence of use, and lack of availability
+  in the R programming language, either through R packages or
+  supplemental materials in the literature. Here we present 19 new
   functions in the R package {spatsoc}
   [<xref alt="29" rid="ref-Robitaille_2019" ref-type="bibr">29</xref>]
   for measuring intragroup dynamics. We will demonstrate these new
@@ -223,8 +224,8 @@ and Labrador</institution>
     Population included terms associated with animals, wildlife and
     ecology. Method included terms associated with data collection and
     data types. Finally, a list of exclusion terms were used to remove
-    clearly irrelevant papers. Each category of terms were combined with
-    OR operators and all four categories of terms were combined with AND
+    irrelevant papers. Each category of terms was combined with OR
+    operators and all four categories of terms were combined with AND
     operators. The resulting set of papers used in further steps was the
     combination of the last iteration of search terms applied to both of
     the Web of Science (using the “TS” field) and Scopus (using the
@@ -236,11 +237,8 @@ and Labrador</institution>
     [<xref alt="38" rid="ref-VeritasHealthInnovation_2025" ref-type="bibr">38</xref>]
     for deduplication, title and abstract screening, full text
     screening, and data extraction.</p>
-        <p>Articles were marked as duplicates using Covidence and manual
-    screening. Covidence detected 799 duplicates based on title, year,
-    volume, and authors, and manual screening identified an additional
-    128 duplicates.</p>
-        <p>Articles were screened out based on the following criteria:</p>
+        <p>Articles were screened based on the following criteria for
+    exclusion:</p>
         <list list-type="bullet">
           <list-item>
             <p>Paper does not describe dyadic or group metric related to
@@ -268,10 +266,10 @@ and Labrador</institution>
         [<xref alt="43" rid="ref-Bernard_2002" ref-type="bibr">43</xref>])</p>
           </list-item>
           <list-item>
-            <p>Paper is not a thesis</p>
+            <p>Paper is a thesis</p>
           </list-item>
           <list-item>
-            <p>Paper is not a book chapter (e.g.
+            <p>Paper is a book chapter (e.g.
         [<xref alt="44" rid="ref-Bernstein_2019" ref-type="bibr">44</xref>])</p>
           </list-item>
         </list>
@@ -283,7 +281,7 @@ and Labrador</institution>
     applicable to animal spatiotemporal movement data. Papers using
     mathematical models or simulations were largely beyond the scope of
     this review but papers were retained when the parameters used as
-    inputs could be applied to spatial temporal data (e.g.
+    inputs could be applied to spatiotemporal data (e.g.
     [<xref alt="46" rid="ref-Long_2015" ref-type="bibr">46</xref>]).
     Review papers were read for building the scope of the introduction
     and discussion but not included in data extraction unless they
@@ -299,8 +297,8 @@ and Labrador</institution>
     required, citations and interpretation. Code availability was
     described including location of code (e.g. Zenodo, or GitHub),
     programming languages and software packages used. The data
-    extraction form is in (Supplement A Table
-    <xref alt="Table S3" rid="suptbl-form">Table S3</xref>).</p>
+    extraction form is in Supplement A Table
+    <xref alt="Table S3" rid="suptbl-form">Table S3</xref>.</p>
         <p>Metrics identified were aggregated using a manual process to
     identify synonymous terms. This aggregation process was required due
     to variability in defining metrics during data extraction and
@@ -382,14 +380,14 @@ and Labrador</institution>
   <xref alt="55" rid="ref-Lesmerises_2018" ref-type="bibr">55</xref>,<xref alt="56" rid="ref-DellaLibera_2023" ref-type="bibr">56</xref>]
   (Supplement B
   <xref alt="Table S14" rid="suptbl-defn-fission">Table S14</xref>).
-  Definitions of group-level leadership patterns were based on selected
-  measures of leadership including tendency to be at the front of the
-  group [e.g.
+  Definitions of group-level leadership patterns were based on measures
+  of leadership including tendency to be at the front of the group [e.g.
   <xref alt="57" rid="ref-Andrienko_2013" ref-type="bibr">57</xref>,<xref alt="58" rid="ref-Perez-Barberia_2018" ref-type="bibr">58</xref>,<xref alt="59" rid="ref-Jolles_2018" ref-type="bibr">59</xref>],
   directional correlation delay [e.g.
   <xref alt="60" rid="ref-Pettit_2013" ref-type="bibr">60</xref>,<xref alt="61" rid="ref-Kano_2021" ref-type="bibr">61</xref>],
-  and movement initiations [e.g.
-  <xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>,<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,<xref alt="63" rid="ref-Strandburg-Peshkin_2018" ref-type="bibr">63</xref>]
+  and movement initiations
+  [<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,e.g.
+  <xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>,<xref alt="63" rid="ref-Strandburg-Peshkin_2018" ref-type="bibr">63</xref>]
   (Supplement B
   <xref alt="Table S13" rid="suptbl-defn-leadership">Table S13</xref>).</p>
       <p>Details in the methods and supplemental materials were used to
@@ -536,6 +534,96 @@ and Labrador</institution>
     </sec>
     <sec id="discussion-case-study">
       <title>6. Discussion: case study</title>
+      <p>The expected input data structure for functions in {spatsoc} is a
+  <monospace>data.table</monospace> with columns representing the
+  individual identifiers (e.g. “ID”), the date and time
+  (e.g. “datetime”) and the coordinates (e.g. “X”, “Y”) of each
+  location. Other tabular data formats in R can be converted to
+  <monospace>data.table</monospace> with the function
+  <monospace>as.data.table</monospace>. Many of the functions in
+  {spatsoc} process input data using {data.table}’s modify-by-reference
+  to avoid making copies of input data and, instead, directly adding or
+  updating columns in place. Functions that return the input
+  <monospace>data.table</monospace> with an added column do not need to
+  be reassigned (e.g. <monospace>group_pts</monospace> and
+  <monospace>group_times</monospace>). In contrast, functions that
+  reshape the input data, return aggregated results or require an
+  internal merge need to be reassigned
+  (e.g. <monospace>edge_dist</monospace> and
+  <monospace>centroid_dyad</monospace>). Each function’s documentation
+  describes if it uses modify-by-reference or if its output needs to be
+  reassigned The
+  <ext-link ext-link-type="uri" xlink:href="https://docs.ropensci.org/spatsoc/articles/faq.html">FAQ</ext-link>
+  vignette lists all functions in these two categories and users are
+  encouraged to read more about {data.table}’s modify-by-reference in
+  their vignette about
+  <ext-link ext-link-type="uri" xlink:href="https://r-datatable.com/articles/datatable-reference-semantics.html">Reference
+  Semantics</ext-link>.</p>
+      <fig id="tbl-dt">
+        <caption>
+          <p>Table 2: Expected input data structure for {spatsoc}
+    functions: a <monospace>data.table</monospace> with columns
+    representing the individual identifier (“ID”), date and time
+    (“datetime”) and coordinates (“X” and “Y”) of each
+    location.</p>
+        </caption>
+        <table-wrap>
+          <table>
+            <colgroup>
+              <col width="7%"/>
+              <col width="12%"/>
+              <col width="14%"/>
+              <col width="31%"/>
+            </colgroup>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>X</th>
+                <th>Y</th>
+                <th>datetime</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>715851</td>
+                <td>5505340</td>
+                <td>2016-11-01 00:00:54</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>699640</td>
+                <td>5509638</td>
+                <td>2016-11-01 00:01:02</td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td>710205</td>
+                <td>5505888</td>
+                <td>2016-11-01 00:00:44</td>
+              </tr>
+              <tr>
+                <td>D</td>
+                <td>700875</td>
+                <td>5490954</td>
+                <td>2016-11-01 00:00:47</td>
+              </tr>
+              <tr>
+                <td>E</td>
+                <td>701672</td>
+                <td>5504286</td>
+                <td>2016-11-01 00:00:48</td>
+              </tr>
+              <tr>
+                <td>F</td>
+                <td>705583</td>
+                <td>5513813</td>
+                <td>2016-11-01 00:00:48</td>
+              </tr>
+            </tbody>
+          </table>
+        </table-wrap>
+      </fig>
       <p>Functions previously available in {spatsoc} can be used to identify
   spatiotemporal grouping, generate distance based edge-lists and
   conduct data-stream permutations (see existing functionality in
@@ -543,8 +631,9 @@ and Labrador</institution>
   <xref alt="Table S15" rid="suptbl-all-functions">Table S15</xref>).
   These functions have allowed users to detect interactions between
   individuals, measure co-occurrence within and across species, and
-  generate social networks from animal telemetry data [e.g.
-  <xref alt="65" rid="ref-Albery_2025" ref-type="bibr">65</xref>,<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024" ref-type="bibr">35</xref>,<xref alt="66" rid="ref-Merkle_2024" ref-type="bibr">66</xref>].</p>
+  generate social networks from animal telemetry data
+  [<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024" ref-type="bibr">35</xref>,e.g.
+  <xref alt="65" rid="ref-Albery_2025" ref-type="bibr">65</xref>,<xref alt="66" rid="ref-Merkle_2024" ref-type="bibr">66</xref>].</p>
       <p>Spatiotemporal grouping can be performed given animal movement
   data, temporal and spatial thresholds, and one of three grouping
   functions: <monospace>group_pts()</monospace>,
@@ -554,7 +643,7 @@ and Labrador</institution>
   trajectory overlap and home range overlap, respectively.</p>
       <p><monospace>get_geometry()</monospace> is a new helper function
   added to {spatsoc} to provide an alternative interface for providing
-  coordinates and, optionally, coordinate reference system. Instead of
+  coordinates and, optionally, coordinate reference systems. Instead of
   providing the names to columns for the X and Y coordinates using the
   <monospace>coords</monospace> argument, the
   <monospace>get_geometry()</monospace> function adds a simple feature
@@ -564,15 +653,15 @@ and Labrador</institution>
   geometry method is used by default for all {spatsoc} functions that
   require coordinates when the <monospace>coords</monospace> argument is
   left null. This interface also extends {spatsoc} to allow users to
-  provide coordinates in any of the many coordinate reference systems,
-  both projected and longlat degrees, that the {sf} package supports.
-  The following examples and case study will illustrate the geometry
+  provide coordinates in any coordinate reference systems, including
+  both projected and longlat degrees, supported by the {sf} package. The
+  following examples and case study will illustrate the geometry
   interface throughout.</p>
       <p>For example, the suggested <monospace>group_pts()</monospace>
   workflow with the example data from the package and the
   <monospace>get_geometry()</monospace> helper function to identify
   spatiotemporal groups
-  (<xref alt="Table 2" rid="tbl-group-pts">Table 2</xref>):</p>
+  (<xref alt="Table 3" rid="tbl-group-pts">Table 3</xref>):</p>
       <code language="r script"># Load packages
 library(data.table)
 library(spatsoc)
@@ -606,7 +695,7 @@ group_pts(
 )</code>
       <fig id="tbl-group-pts">
         <caption>
-          <p>Table 2: Spatiotemporal groups measured using
+          <p>Table 3: Spatiotemporal groups measured using
     group_times() and group_pts(). group_times() returns a ‘timegroup’
     column indicating temporal groups within the specified temporal
     threshold. group_pts() returns a ‘group’ column indicating
@@ -617,11 +706,11 @@ group_pts(
         <table-wrap>
           <table>
             <colgroup>
-              <col width="6%"/>
+              <col width="7%"/>
               <col width="29%"/>
-              <col width="35%"/>
+              <col width="33%"/>
               <col width="16%"/>
-              <col width="10%"/>
+              <col width="11%"/>
             </colgroup>
             <thead>
               <tr>
@@ -635,45 +724,45 @@ group_pts(
             <tbody>
               <tr>
                 <td>B</td>
-                <td>2016-11-08 14:00:43</td>
-                <td>POINT (697596.8 5510782)</td>
-                <td>92</td>
-                <td>1488</td>
+                <td>2016-12-10 00:00:53</td>
+                <td>POINT (698300 5511608)</td>
+                <td>469</td>
+                <td>1865</td>
               </tr>
               <tr>
                 <td>G</td>
-                <td>2016-11-08 14:00:54</td>
-                <td>POINT (697598 5510788)</td>
-                <td>92</td>
-                <td>1488</td>
+                <td>2016-12-10 00:00:24</td>
+                <td>POINT (698279 5511591)</td>
+                <td>469</td>
+                <td>1865</td>
+              </tr>
+              <tr>
+                <td>A</td>
+                <td>2017-01-07 00:00:43</td>
+                <td>POINT (696489 5506985)</td>
+                <td>805</td>
+                <td>805</td>
               </tr>
               <tr>
                 <td>H</td>
-                <td>2017-01-09 06:00:42</td>
-                <td>POINT (696496.2 5507291)</td>
-                <td>832</td>
-                <td>7952</td>
+                <td>2017-01-07 00:00:21</td>
+                <td>POINT (696499 5506958)</td>
+                <td>805</td>
+                <td>805</td>
               </tr>
               <tr>
                 <td>I</td>
-                <td>2017-01-09 06:00:53</td>
-                <td>POINT (696495.4 5507274)</td>
-                <td>832</td>
-                <td>7952</td>
+                <td>2017-01-07 00:00:54</td>
+                <td>POINT (696476 5506985)</td>
+                <td>805</td>
+                <td>805</td>
               </tr>
               <tr>
-                <td>B</td>
-                <td>2017-01-30 18:00:52</td>
-                <td>POINT (699999.3 5508174)</td>
-                <td>1087</td>
-                <td>2415</td>
-              </tr>
-              <tr>
-                <td>G</td>
-                <td>2017-01-30 18:00:50</td>
-                <td>POINT (700019.1 5508168)</td>
-                <td>1087</td>
-                <td>2415</td>
+                <td>A</td>
+                <td>2017-02-26 04:02:47</td>
+                <td>POINT (706577 5510544)</td>
+                <td>1364</td>
+                <td>1364</td>
               </tr>
             </tbody>
           </table>
@@ -681,9 +770,9 @@ group_pts(
       </fig>
       <p>Users can also measure interindividual distance using the
   <monospace>edge_dist()</monospace> function
-  (<xref alt="Table 3" rid="tbl-edge-dist">Table 3</xref>) and identify
+  (<xref alt="Table 4" rid="tbl-edge-dist">Table 4</xref>) and identify
   nearest neighbours using <monospace>edge_nn()</monospace> function
-  (<xref alt="Table 4" rid="tbl-edge-nn">Table 4</xref>). For
+  (<xref alt="Table 5" rid="tbl-edge-nn">Table 5</xref>). For
   example:</p>
       <code language="r script"># Measure interindividual distance
 interindividual_dist &lt;- edge_dist(
@@ -696,7 +785,7 @@ interindividual_dist &lt;- edge_dist(
 )</code>
       <fig id="tbl-edge-dist">
         <caption>
-          <p>Table 3: Distance based edge-lists measured using
+          <p>Table 4: Distance based edge-lists measured using
     edge_dist(). Using the ‘timegroup’ column returned by group_times(),
     edge_dist() returns a distance based edge-list where individuals in
     the column ‘ID1’ are within the provided distance threshold from
@@ -725,40 +814,40 @@ interindividual_dist &lt;- edge_dist(
             </thead>
             <tbody>
               <tr>
-                <td>1439</td>
+                <td>1436</td>
                 <td>B</td>
-                <td>E</td>
-                <td>43.84799</td>
+                <td>H</td>
+                <td>48.12</td>
               </tr>
               <tr>
-                <td>1439</td>
-                <td>B</td>
-                <td>G</td>
-                <td>41.72540</td>
-              </tr>
-              <tr>
-                <td>1439</td>
+                <td>1436</td>
                 <td>C</td>
                 <td>NA</td>
                 <td>NA</td>
               </tr>
               <tr>
-                <td>1439</td>
+                <td>1436</td>
                 <td>E</td>
-                <td>B</td>
-                <td>43.84799</td>
+                <td>G</td>
+                <td>13.19</td>
               </tr>
               <tr>
-                <td>1439</td>
+                <td>1436</td>
+                <td>E</td>
+                <td>J</td>
+                <td>12.36</td>
+              </tr>
+              <tr>
+                <td>1436</td>
                 <td>F</td>
                 <td>NA</td>
                 <td>NA</td>
               </tr>
               <tr>
-                <td>1439</td>
+                <td>1436</td>
                 <td>G</td>
-                <td>B</td>
-                <td>41.72540</td>
+                <td>E</td>
+                <td>13.19</td>
               </tr>
             </tbody>
           </table>
@@ -773,7 +862,7 @@ nearest_neighbours &lt;- edge_nn(
 )</code>
       <fig id="tbl-edge-nn">
         <caption>
-          <p>Table 4: Distance based edge-lists measured using
+          <p>Table 5: Distance based edge-lists measured using
     edge_nn(). Using the ‘timegroup’ column returned by group_times(),
     edge_nn() returns a distance based edge-list where individuals in
     the column ‘NN’ are the nearest neighbour to focal individuals in
@@ -789,7 +878,7 @@ nearest_neighbours &lt;- edge_nn(
               <col width="17%"/>
               <col width="7%"/>
               <col width="7%"/>
-              <col width="18%"/>
+              <col width="15%"/>
             </colgroup>
             <thead>
               <tr>
@@ -801,66 +890,78 @@ nearest_neighbours &lt;- edge_nn(
             </thead>
             <tbody>
               <tr>
-                <td>1424</td>
-                <td>J</td>
+                <td>1436</td>
+                <td>H</td>
                 <td>B</td>
-                <td>64.19389</td>
+                <td>48.12</td>
               </tr>
               <tr>
-                <td>1424</td>
+                <td>1436</td>
+                <td>F</td>
+                <td>C</td>
+                <td>79.04</td>
+              </tr>
+              <tr>
+                <td>1436</td>
                 <td>G</td>
                 <td>E</td>
-                <td>20.52638</td>
+                <td>13.19</td>
               </tr>
               <tr>
-                <td>1424</td>
-                <td>H</td>
+                <td>1436</td>
+                <td>J</td>
                 <td>E</td>
-                <td>3389.49078</td>
+                <td>12.36</td>
               </tr>
               <tr>
-                <td>1424</td>
+                <td>1436</td>
+                <td>C</td>
+                <td>F</td>
+                <td>79.04</td>
+              </tr>
+              <tr>
+                <td>1436</td>
                 <td>I</td>
                 <td>F</td>
-                <td>43.92168</td>
-              </tr>
-              <tr>
-                <td>1424</td>
-                <td>B</td>
-                <td>G</td>
-                <td>27.13466</td>
-              </tr>
-              <tr>
-                <td>1424</td>
-                <td>E</td>
-                <td>G</td>
-                <td>20.52638</td>
+                <td>476.25</td>
               </tr>
             </tbody>
           </table>
         </table-wrap>
       </fig>
-      <p>Building on these, {spatsoc}’s new functions provide a more
-  detailed measuring of an individual’s behaviour with respect to their
+      <p>Building on these, {spatsoc}’s new functions provide more detailed
+  measures of an individual’s behaviour with respect to their
   conspecifics. We aim to provide users with accessible, flexible
-  functions that will help to identify leader-follower patterns, fission
-  fusion dynamics and potentially dominance behaviours from animal
-  telemetry data in their ecological systems.</p>
+  functions that will help to identify leader-follower patterns,
+  fission-fusion dynamics and potentially dominance behaviours from
+  animal telemetry data in their ecological systems. Sufficient data
+  quality and resolution are a continued consideration when determining
+  if a particular data set is suited to the new functions in {spatsoc}.
+  For example, the directional correlation delay functions
+  <monospace>leader_direction_delay</monospace> and
+  <monospace>edge_delay</monospace> depend on a sufficiently high
+  temporal resolution to capture correlations in lagged movement
+  directions between individuals that are biologically relevant. While
+  the example data used in the case study may not be sufficient for
+  biological interpretation for all functions, it is used for
+  illustrative purposes due to its accessibility in the package. We
+  refer users to the references accompanying each function for more
+  details on ensuring their data is appropriate.</p>
       <sec id="position-within-groups">
         <title>6.1 Position within groups</title>
         <p>Extending {spatsoc}’s abilities to identify spatiotemporal
     groups, a new set of functions are now available to measure
-    individuals position relative within spatiotemporal groups. After
+    individual’s relative position within spatiotemporal groups. After
     identifying spatiotemporal groups with e.g.
     <monospace>group_pts()</monospace>, we can measure the group
     centroid, as defined by the mean of individual locations in a group,
     using <monospace>centroid_group()</monospace>
-    (<xref alt="Table 5" rid="tbl-cent-group">Table 5</xref>).</p>
+    (<xref alt="Table 6" rid="tbl-cent-group">Table 6</xref>).</p>
         <code language="r script"># Measure group centroids
 centroid_group(DT)</code>
         <fig id="tbl-cent-group">
           <caption>
-            <p>Table 5: Group centroids measured using
+            <p>Table 6: Group centroids measured using
       centroid_group(). Using the ‘group’ column returned by
       group_pts(), centroid_group() returns the column ‘centroid’
       representing the centroid of all individual’s locations in each
@@ -873,8 +974,8 @@ centroid_group(DT)</code>
                 <col width="6%"/>
                 <col width="15%"/>
                 <col width="10%"/>
-                <col width="33%"/>
-                <col width="33%"/>
+                <col width="32%"/>
+                <col width="32%"/>
               </colgroup>
               <thead>
                 <tr>
@@ -888,45 +989,45 @@ centroid_group(DT)</code>
               <tbody>
                 <tr>
                   <td>E</td>
-                  <td>179</td>
-                  <td>5254</td>
-                  <td>POINT (703338 5505255)</td>
-                  <td>POINT (703337.4 5505254)</td>
+                  <td>643</td>
+                  <td>5649</td>
+                  <td>POINT (699652 5508575)</td>
+                  <td>POINT (699641 5508584)</td>
                 </tr>
                 <tr>
                   <td>H</td>
-                  <td>179</td>
-                  <td>5254</td>
-                  <td>POINT (703336.8 5505252)</td>
-                  <td>POINT (703337.4 5505254)</td>
+                  <td>643</td>
+                  <td>5649</td>
+                  <td>POINT (699630 5508593)</td>
+                  <td>POINT (699641 5508584)</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>530</td>
-                  <td>6585</td>
-                  <td>POINT (699886.9 5504731)</td>
-                  <td>POINT (699887.1 5504729)</td>
-                </tr>
-                <tr>
-                  <td>I</td>
-                  <td>530</td>
-                  <td>6585</td>
-                  <td>POINT (699887.2 5504728)</td>
-                  <td>POINT (699887.1 5504729)</td>
+                  <td>E</td>
+                  <td>1306</td>
+                  <td>6010</td>
+                  <td>POINT (699850 5508282)</td>
+                  <td>POINT (699869 5508297)</td>
                 </tr>
                 <tr>
                   <td>G</td>
-                  <td>1290</td>
-                  <td>7444</td>
-                  <td>POINT (697555.6 5510645)</td>
-                  <td>POINT (697558.2 5510651)</td>
+                  <td>1306</td>
+                  <td>6010</td>
+                  <td>POINT (699889 5508311)</td>
+                  <td>POINT (699869 5508297)</td>
                 </tr>
                 <tr>
-                  <td>H</td>
-                  <td>1290</td>
-                  <td>7444</td>
-                  <td>POINT (697560.7 5510657)</td>
-                  <td>POINT (697558.2 5510651)</td>
+                  <td>B</td>
+                  <td>1313</td>
+                  <td>2671</td>
+                  <td>POINT (700424 5509300)</td>
+                  <td>POINT (700412 5509297)</td>
+                </tr>
+                <tr>
+                  <td>G</td>
+                  <td>1313</td>
+                  <td>2671</td>
+                  <td>POINT (700400 5509295)</td>
+                  <td>POINT (700412 5509297)</td>
                 </tr>
               </tbody>
             </table>
@@ -964,7 +1065,7 @@ direction_to_centroid(DT)</code>
       return the columns ‘distance_centroid’ and ‘direction_centroid’
       representing the focal individual’s distance and direction to the
       group centroid. Optionally, the rank distance to the group
-      centroid can be returned by distance_to_centroid() if
+      centroid can be returned by distance_to_centroid() if the argument
       ‘return_rank’ is true.</p>
           </caption>
           <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_dist_dir_cent.png"/>
@@ -978,7 +1079,7 @@ direction_to_centroid(DT)</code>
     direction of each spatiotemporal group identified by
     <monospace>group_pts()</monospace> using
     <monospace>direction_group()</monospace>
-    (<xref alt="Table 6" rid="tbl-dir-step-group">Table 6</xref>).</p>
+    (<xref alt="Table 7" rid="tbl-dir-step-group">Table 7</xref>).</p>
         <code language="r script"># Measure movement direction
 direction_step(DT, id = id)
 
@@ -986,7 +1087,7 @@ direction_step(DT, id = id)
 direction_group(DT)</code>
         <fig id="tbl-dir-step-group">
           <caption>
-            <p>Table 6: Individual and group mean directions measured
+            <p>Table 7: Individual and group mean directions measured
       using direction_step() and direction_group(). direction_step()
       returns the column ‘direction’ representing the movement direction
       of each individual to their next relocation. Using the
@@ -1002,8 +1103,8 @@ direction_group(DT)</code>
                 <col width="7%"/>
                 <col width="17%"/>
                 <col width="11%"/>
-                <col width="26%"/>
-                <col width="26%"/>
+                <col width="24%"/>
+                <col width="25%"/>
               </colgroup>
               <thead>
                 <tr>
@@ -1016,46 +1117,46 @@ direction_group(DT)</code>
               </thead>
               <tbody>
                 <tr>
-                  <td>E</td>
-                  <td>632</td>
-                  <td>5638</td>
-                  <td>-0.6932845 [rad]</td>
-                  <td>-0.6845612 [rad]</td>
+                  <td>C</td>
+                  <td>615</td>
+                  <td>3340</td>
+                  <td>-0.59881 [rad]</td>
+                  <td>-0.2509 [rad]</td>
                 </tr>
                 <tr>
                   <td>H</td>
-                  <td>632</td>
-                  <td>5638</td>
-                  <td>-0.6777254 [rad]</td>
-                  <td>-0.6845612 [rad]</td>
+                  <td>615</td>
+                  <td>3340</td>
+                  <td>-0.10430 [rad]</td>
+                  <td>-0.2509 [rad]</td>
                 </tr>
                 <tr>
                   <td>I</td>
-                  <td>632</td>
-                  <td>5638</td>
-                  <td>-0.6826738 [rad]</td>
-                  <td>-0.6845612 [rad]</td>
+                  <td>615</td>
+                  <td>3340</td>
+                  <td>-0.05483 [rad]</td>
+                  <td>-0.2509 [rad]</td>
                 </tr>
                 <tr>
-                  <td>C</td>
-                  <td>655</td>
-                  <td>655</td>
-                  <td>-3.0112521 [rad]</td>
-                  <td>-2.5355416 [rad]</td>
+                  <td>B</td>
+                  <td>1283</td>
+                  <td>2630</td>
+                  <td>-2.38320 [rad]</td>
+                  <td>-2.4417 [rad]</td>
                 </tr>
                 <tr>
-                  <td>F</td>
-                  <td>655</td>
-                  <td>655</td>
-                  <td>-3.0932093 [rad]</td>
-                  <td>-2.5355416 [rad]</td>
+                  <td>E</td>
+                  <td>1283</td>
+                  <td>2630</td>
+                  <td>-2.10673 [rad]</td>
+                  <td>-2.4417 [rad]</td>
                 </tr>
                 <tr>
                   <td>J</td>
-                  <td>655</td>
-                  <td>655</td>
-                  <td>-1.8377913 [rad]</td>
-                  <td>-2.5355416 [rad]</td>
+                  <td>1283</td>
+                  <td>2630</td>
+                  <td>-2.83945 [rad]</td>
+                  <td>-2.4417 [rad]</td>
                 </tr>
               </tbody>
             </table>
@@ -1065,12 +1166,11 @@ direction_group(DT)</code>
     directions in a group of individuals, using
     <monospace>direction_polarization()</monospace>
     (<xref alt="Figure 2" rid="fig-dir-pol">Figure 2</xref>).
-    Polarization is represented on a scale of 0-1 where values near 0
-    indicate that individuals in a group are moving in completely
-    different directions (or “non-aligned”) and values near 1 indicate
-    that individuals are moving in similar directions or (“aligned”).
-    Polarization in the movement direction of groups of animals has been
-    used to study cognition
+    Polarization is on a scale of 0-1 where values near 0 show that
+    individuals in a group are moving in different directions (or
+    “non-aligned”) and values near 1 show that individuals are moving in
+    similar directions or (“aligned”). Polarization in the movement
+    direction of groups of animals has been used to study cognition
     [<xref alt="71" rid="ref-Wang_2022" ref-type="bibr">71</xref>],
     learning
     [<xref alt="72" rid="ref-Vega-Trejo_2020" ref-type="bibr">72</xref>],
@@ -1210,18 +1310,19 @@ zones &lt;- edge_zones(
           <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_edge_zones.png"/>
         </fig>
       </sec>
-      <sec id="position-relative-to-leader">
-        <title>6.4 Position relative to leader</title>
-        <p>After considering how individuals are positioned relative to the
-    group centroid, we can also measure how individuals are positioned
-    relative to the mean group direction. To do so, we first calculate
-    each individual’s movement direction with
-    <monospace>direction_step()</monospace> and the group’s mean
+      <sec id="position-along-group-direction">
+        <title>6.4 Position along group direction</title>
+        <p>An individual’s position relative to the mean group direction can
+    be calculated with <monospace>leader_direction_group()</monospace>.
+    We first calculate each individual’s movement direction with
+    <monospace>direction_step()</monospace>, the group’s centroid with
+    <monospace>centroid_group()</monospace> and the group’s mean
     direction with <monospace>direction_group()</monospace>. Then
     <monospace>leader_direction_group()</monospace> rotates the
     coordinate system around the group centroid by the group’s mean
-    direction. The distance along this new axis is the measure of
-    front-back position of an individual within the group
+    direction for each spatiotemporal group. This new axis represents
+    individual’s front-back position within the group along the group’s
+    mean direction
     [<xref alt="57" rid="ref-Andrienko_2013" ref-type="bibr">57</xref>,<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>,<xref alt="70" rid="ref-Harel_2021" ref-type="bibr">70</xref>]
     (<xref alt="Figure 5" rid="fig-leader-dir-group">Figure 5</xref>).
     The rank of individual positions within spatiotemporal groups
@@ -1233,7 +1334,7 @@ direction_step(DT, id = id)
 # Measure mean movement direction of each spatiotemporal group
 direction_group(DT)
 
-# Measure position relative to leader
+# Measure position along group direction
 leader_direction_group(DT, return_rank = TRUE)</code>
         <fig id="fig-leader-dir-group">
           <caption>
@@ -1242,13 +1343,12 @@ leader_direction_group(DT, return_rank = TRUE)</code>
       points and grey arrows) with respect to the group centroid and
       mean group direction (large point and black arrow). B) Position
       along the group direction measured using leader_direction_group().
-      Using the ‘direction’ column returned by direction_step(),
-      ‘group_direction’ column returned by direction_group() and
-      ‘centroid’ column returned by centroid_group(),
+      Using the ‘group_direction’ column returned by direction_group()
+      and ‘centroid’ column returned by centroid_group(),
       leader_direction_group() returns a column named
       ‘position_group_direction’ representing the front-back position
       along the mean group direction. Optionally, the rank position
-      along the mean group direction if ‘return_rank’ is
+      along the mean group direction if the argument ‘return_rank’ is
       true.</p>
           </caption>
           <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_pos_group_dir.png"/>
@@ -1273,7 +1373,11 @@ leader_direction_group(DT, return_rank = TRUE)</code>
     [<xref alt="58" rid="ref-Perez-Barberia_2018" ref-type="bibr">58</xref>].
     In addition, a user can calculate an individual’s time spent leading
     by calculating the rate each individual was in the first ranked
-    position out of the total observations.</p>
+    position out of the total observations. Other definitions of
+    leadership in the scoping review also include the directional
+    correlation delay, described below, and movement initiations
+    (Supplement B
+    <xref alt="Table S13" rid="suptbl-defn-leadership">Table S13</xref>).</p>
         <code language="r script"># Measure distance to leader
 distance_to_leader(DT)
 
@@ -1295,16 +1399,17 @@ direction_to_leader(DT)</code>
           <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_dist_dir_leader.png"/>
         </fig>
       </sec>
-      <sec id="fusion-events">
-        <title>6.5 Fusion events</title>
-        <p>Fusion events, or temporal periods where two individuals are
-    within a given threshold distance from each other, can be identified
-    using <monospace>fusion_id()</monospace>
+      <sec id="dyadic-fusion-events">
+        <title>6.5 Dyadic fusion events</title>
+        <p>Dyadic fusion events, or temporal periods where two individuals
+    are within a given threshold distance from each other, can be
+    identified using <monospace>fusion_id()</monospace>
     (<xref alt="Figure 7" rid="fig-fusion">Figure 7</xref>). Given the
-    variability in defining fission fusion dynamics in the literature
+    variability in defining dyadic fission-fusion dynamics in the
+    literature
     (<xref alt="Table S14" rid="suptbl-defn-fission">Table S14</xref>),
     the <monospace>fusion_id()</monospace> function flexibly allows
-    users to use specific thresholds and definitions that match their
+    users to set specific thresholds and definitions that match their
     study species and research questions. This will also allow users to
     easily compare their results to previously published work by using
     the same thresholds and definitions. The
@@ -1329,7 +1434,7 @@ direction_to_leader(DT)</code>
         <code language="r script"># Identify dyads
 dyad_id(interindividual_dist, id1 = 'ID1', id2 = 'ID2')
 
-# Identify fusion events
+# Identify dyadic fusion events
 fusion_events &lt;- fusion_id(
   interindividual_dist,
   threshold = spatial_threshold,
@@ -1338,7 +1443,7 @@ fusion_events &lt;- fusion_id(
   allow_split = TRUE
 )
 
-# Measure centroids of fusion events
+# Measure centroids of dyadic fusion events
 centroid_fusion(
   interindividual_dist,
   DT,
@@ -1346,89 +1451,137 @@ centroid_fusion(
 )</code>
         <fig id="fig-fusion">
           <caption>
-            <p>Figure 7: A) Example fusion event for individuals ‘J’
-      and ‘C’ with black points representing the centroid of fusion
-      observations returned by centroid_fusion(). B) A fusion event
-      identified using fusion_id. Using the distance based edge-lists
-      measured using edge_dist() and the dyad id returned by dyad_id(),
-      fusion_id() a returns a column named ‘fusionID’ representing the
-      fusion events defined with user specified constraints: the
-      distance threshold (‘threshold’), the minimum number of
-      observations defining a fusion event (‘n_min_length’), the maximum
-      number of missing observations from either individual in a fusion
-      event (‘n_max_missing’) and if a single observation where
-      individuals are beyond the distance threshold should result in a
-      fission event (‘allow_split’). In B), a fusion event is identified
-      for individuals J and C given they are within the distance
-      threshold at timegroups 2, 3, and 4. Individual J is shown at
-      timegroups 1 and 5 with no neighbours within the threshold spatial
-      distance (ID2 is NA).</p>
+            <p>Figure 7: A) Example dyadic fusion event for dyad of
+      individuals ‘J’ and ‘C’ with black points representing the
+      centroid of fusion observations returned by centroid_fusion(). B)
+      A dyadic fusion event identified using fusion_id. Using the
+      distance based edge-lists measured using edge_dist() and the dyad
+      id returned by dyad_id(), fusion_id() a returns a column named
+      ‘fusionID’ representing the dyadic fusion events defined with user
+      specified constraints: the distance threshold (‘threshold’), the
+      minimum number of observations defining a fusion event
+      (‘n_min_length’), the maximum number of missing observations from
+      either individual in a fusion event (‘n_max_missing’) and if a
+      single observation where individuals are beyond the distance
+      threshold should result in a fission event (‘allow_split’). In B),
+      a dyadic fusion event is identified for individuals ‘J’ and ‘C’
+      given they are within the distance threshold at timegroups 2, 3,
+      and 4. Individual ‘J’ is shown at timegroups 1 and 5 with no
+      neighbours within the threshold spatial distance (ID2 is
+      NA).</p>
           </caption>
           <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_fusion_events.png"/>
         </fig>
       </sec>
       <sec id="directional-correlation-delay">
         <title>6.6 Directional correlation delay</title>
-        <p>The directional correlation delay
-    [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>], or
-    the temporal delay at which two individual’s movement directions are
-    most similar, can be measured using
-    <monospace>edge_delay()</monospace>
-    (<xref alt="Figure 8" rid="fig-edge-delay">Figure 8</xref>). The
-    function measures the similarity of movement directions of the focal
-    individual at time <inline-formula><alternatives><tex-math><![CDATA[t_{0}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub></mml:math></alternatives></inline-formula>
-    and the movement direction’s of a neighbour within a specified
-    temporal window (e.g. <inline-formula><alternatives><tex-math><![CDATA[t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:mrow></mml:math></alternatives></inline-formula>).
-    The temporal delay is the difference in time where the neighbour’s
-    movement directions are most similar to the focal individual’s. The
-    directional correlation delay ranges from negative values indicating
-    the focal individual’s direction is most similar to the neighbour’s
-    previous movement direction to positive values indicating the focal
-    individual’s direction is most similar to the neighbour’s future
-    movement direction. The directional correlation delay can be
-    aggregated to determine mean directional correlation delay using
-    <monospace>leader_edge_delay()</monospace>. The mean directional
-    correlation delay can be used to measure leadership patterns and
-    generate hierarchical leadership networks depending on the study
+        <p>The directional correlation delay can be calculated with
+    <monospace>leader_direction_delay()</monospace> to measure the
+    correlation between movement directions of a focal individual and a
+    neighbour within a specified temporal window
+    [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>]. The
+    directional correlation delay time represents the delay that
+    maximizes the mean directional correlation delay across the sampling
+    period. The delay time can be used to indicate if an individual is
+    leading their neighbour (where the delay time is positive) or
+    following their neighbour (where the delay time is negative). The
+    <monospace>window</monospace> argument controls the number of time
+    steps around the focal time (e.g. <monospace>window = 2</monospace>
+    defines the window to include <inline-formula><alternatives><tex-math><![CDATA[t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:mrow></mml:math></alternatives></inline-formula>).
+    The <monospace>min_nobs</monospace> argument sets the minimum number
+    of valid observations for the focal individual in the temporal
+    window required for each focal observation. The
+    <monospace>splitBy</monospace> argument is used to define sampling
+    periods within which the directional correlation delay and delay
+    time are calculated. <monospace>leader_direction_delay()</monospace>
+    uses the fusion events defined with
+    <monospace>fusion_id()</monospace> to ensure that dyads are within a
+    minimum distance for a specified minimum number of timesteps. The
+    mean directional correlation delay is calculated across all fusion
+    events in the sampling period for each dyad and delay time defined
+    by the <monospace>window</monospace> argument. The directional
+    correlation delay time can be used to measure leadership patterns
+    and generate hierarchical leadership networks depending on the study
     system
-    [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>,<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>,<xref alt="88" rid="ref-Flack_2013" ref-type="bibr">88</xref>–<xref alt="90" rid="ref-Akos_2014" ref-type="bibr">90</xref>].</p>
-        <code language="r script"># Measure directional correlation delay
+    [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>,<xref alt="88" rid="ref-Flack_2013" ref-type="bibr">88</xref>–<xref alt="90" rid="ref-Akos_2014" ref-type="bibr">90</xref>].</p>
+        <p>The momentary directional correlation delay is adapted from the
+    global directional correlation delay
+    [<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>] and
+    can be measured with <monospace>edge_delay()</monospace>. In
+    contrast to the global directional correlation delay
+    [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>], the
+    momentary directional correlation delay
+    [<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>]
+    measures the correlation between movement directions within dyads at
+    each time step. The <monospace>edge_delay()</monospace> function
+    uses the fusion events defined with
+    <monospace>fusion_id()</monospace> like
+    <monospace>leader_direction_delay()</monospace> and returns the
+    momentary directional correlation delay time that maximizes the
+    directional correlation delay at each time step. The
+    <monospace>window</monospace> and <monospace>min_nobs</monospace>
+    arguments are shared with
+    <monospace>leader_direction_delay()</monospace>. The momentary
+    leadership index can be calculated from the output of
+    <monospace>edge_delay</monospace> by taking the mean of the
+    directional correlation delay time for each focal individual (ID1)
+    at each time step
+    [<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>].</p>
+        <code language="r script"># Measure global directional correlation delay
+leader_delay &lt;- leader_direction_delay(
+  edges = fusion_events,
+  DT = DT,
+  window = 3,
+  id = id,
+  min_nobs = 2
+)</code>
+        <code language="r script"># Measure momentary directional correlation delay
 delay &lt;- edge_delay(
   edges = fusion_events,
   DT = DT,
   window = 3,
-  id = id
-)</code>
-        <code language="r script"># Measure mean directional correlation delay
-leader_delay &lt;- leader_edge_delay(
-  delay,
-  threshold = 0.5
-)</code>
-        <fig id="fig-edge-delay">
+  id = id,
+  min_nobs = 2
+)
+
+# Calculate momentary leadership index
+delay[, momentary_leadership_index := mean(direction_delay), 
+      by = .(ID1, timegroup)]</code>
+        <fig id="fig-delay">
           <caption>
-            <p>Figure 8: A) Example directional correlation delay for
-      focal individual ‘C’ (ID1) and neighbour ‘G’ (ID2) indicating
-      individual ‘C’ had a movement direction most similar to individual
-      ‘G’ at the temporal delay of 0. Using the fusion events identified
+            <p>Figure 8: A) Example global directional correlation
+      delay
+      [<xref alt="23" rid="ref-Nagy_2010" ref-type="bibr">23</xref>] for
+      focal individual ‘E’ (ID1) and neighbour ‘H’ (ID2) indicating
+      individual ‘E’ had a movement direction most similar to individual
+      ‘H’ at the temporal delay of 0. Using the fusion events identified
       by fusion_id() and the ‘direction’ column returned by
-      direction_step(), edge_delay() returns a column named
-      ‘direction_delay’ representing the temporal delay at which the
-      focal individual’s movement direction is most similar to their
-      neighbour’s within a temporal window. B) Example movement
-      directions for neighbour ‘G’ in the temporal window of timegroups
-      1-3 (set using argument ‘window’). C) Aggregated directional delay
-      using leader_edge_delay(). Using the ‘direction_delay’ column
-      returned by edge_delay(), the leader_edge_delay() function returns
-      a column named ‘mean_direction_delay_dyad’ representing the mean
-      directional correlation delay between two individuals and a column
-      named ‘mean_direction_delay’ that represents the the mean
-      correlation delay for each focal individual and all observed
-      neighbours. Optionally, a threshold difference in direction can be
-      used to subset the temporal delays included in the calculation of
-      mean directional delay with the argument
-      ‘threshold’.</p>
+      direction_step(), leader_direction_delay() returns a column named
+      ‘direction_cor’ indicating the correlation of directions between
+      ID1 at time <inline-formula><alternatives><tex-math><![CDATA[t]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>t</mml:mi></mml:math></alternatives></inline-formula>
+      and ID2 at time <inline-formula><alternatives><tex-math><![CDATA[t + \tau]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:mi>t</mml:mi><mml:mo>+</mml:mo><mml:mi>τ</mml:mi></mml:mrow></mml:math></alternatives></inline-formula>
+      where <inline-formula><alternatives><tex-math><![CDATA[\tau]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>τ</mml:mi></mml:math></alternatives></inline-formula>
+      represents the temporal delay returned in the column named
+      ‘direction_delay’, and a column named ‘max_direction_cor’
+      indicating the temporal delay that maximizes the mean directional
+      correlation delay. B) Example momentary directional correlation
+      delay
+      [<xref alt="62" rid="ref-Quera_2023" ref-type="bibr">62</xref>]
+      for individuals ‘E’ and ‘H’ during four timesteps of a fusion
+      event. Using the fusion events identified by fusion_id() and the
+      ‘direction’ column returned by direction_step(), edge_delay()
+      returns a column named ‘direction_cor’ representing the maximum
+      directional correlation delay at each time step for each dyad and
+      a column named ‘direction_delay’ representing the corresponding
+      temporal delay that maximizes the directional correlation delay at
+      the focal timestep within the temporal window specified by the
+      user. Notably, the momentary directional correlation delay for
+      ID2-ID1 is not the inverse of ID1-ID2, and therefore both
+      individual’s perspectives are returned. The momentary directional
+      correlation delay is calculated in the code example but is not
+      shown here for simplicity.</p>
           </caption>
-          <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_edge_delay.png"/>
+          <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_delay.png"/>
         </fig>
       </sec>
     </sec>
@@ -1444,15 +1597,16 @@ leader_delay &lt;- leader_edge_delay(
   for the R programming language
   [<xref alt="91" rid="ref-RCoreTeam_2025a" ref-type="bibr">91</xref>]
   has improved accessibility to methods for spatiotemporal grouping and
-  social network analysis with animal telemetry data [e.g.
-  <xref alt="65" rid="ref-Albery_2025" ref-type="bibr">65</xref>,<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024" ref-type="bibr">35</xref>,<xref alt="66" rid="ref-Merkle_2024" ref-type="bibr">66</xref>].
-  Despite this, proximity based associations are only one dimension and
+  social network analysis with animal telemetry data
+  [<xref alt="30" rid="ref-Bracken_2022" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024" ref-type="bibr">35</xref>,e.g.
+  <xref alt="65" rid="ref-Albery_2025" ref-type="bibr">65</xref>,<xref alt="66" rid="ref-Merkle_2024" ref-type="bibr">66</xref>].
+  Despite this, proximity-based association is only one dimension and
   studying intragroup social dynamics will allow researchers to further
   measure animal social systems. The new functions in {spatsoc} and the
   accompanying case study presented here make openly available a series
-  of metrics that, while commonly used in the literature, have been
-  largely absent from R packages. Paired with the continued development
-  of animal tracking technology
+  of metrics that, while commonly used in the literature, are largely
+  absent from R packages. Paired with the continued development of
+  animal tracking technology
   [<xref alt="15" rid="ref-Nathan_2022" ref-type="bibr">15</xref>,<xref alt="92" rid="ref-Beardsworth_2022" ref-type="bibr">92</xref>]
   and novel data collection methods
   [<xref alt="93" rid="ref-Koger_2023" ref-type="bibr">93</xref>,<xref alt="94" rid="ref-Pedrazzi_2025" ref-type="bibr">94</xref>],
@@ -1468,15 +1622,15 @@ leader_delay &lt;- leader_edge_delay(
       This concept can be applied to animal telemetry data by evaluating
       the position of individuals within groups, the individual’s
       arrival timing to forage patches and the characteristics of forage
-      patches. Individuals balance predation risk and foraging success
-      by adjusting their spatial position within groups
+      patches. Individuals balance risk of predation and foraging
+      success by adjusting their spatial position within groups
       [<xref alt="6" rid="ref-Hirsch_2020" ref-type="bibr">6</xref>,<xref alt="11" rid="ref-Teichroeb_2015" ref-type="bibr">11</xref>],
       and the foraging strategy selected by an individual can be
       influenced by the size of forage patches
       [<xref alt="97" rid="ref-Hansen_2016" ref-type="bibr">97</xref>].</p>
         </list-item>
         <list-item>
-          <p>Leader-follower patterns in groups of moving animals can be
+          <p>Leader-follower behaviour in groups of moving animals is
       studied both to determine factors that causally influence
       leadership, and for the influence of leader-follower strategies on
       foraging success and downstream fitness. Applied to animal
@@ -3658,6 +3812,10 @@ DT &lt;- fread(system.file("extdata", "DT.csv", package = "spatsoc"))</code>
         [<xref alt="64" rid="ref-Amornbunchornvej_2018" ref-type="bibr">64</xref>]
         and R package {mFLICA}
         [<xref alt="116" rid="ref-Amornbunchornvej_2021" ref-type="bibr">116</xref>]</p>
+          </list-item>
+          <list-item>
+            <p>StickyDBSCAN provided in code accompanying
+        [<xref alt="56" rid="ref-DellaLibera_2023" ref-type="bibr">56</xref>]</p>
           </list-item>
         </list>
         <p>The follow metrics were not selected due to the expected input
@@ -8448,10 +8606,10 @@ review</article-title>
         <contrib contrib-type="author" corresp="yes">
           <contrib-id contrib-id-type="orcid">0000-0002-4706-1762</contrib-id>
           <name>
-            <surname>Robitaille</surname>
-            <given-names>Alec L.</given-names>
+            <surname>author)</surname>
+            <given-names>Alec L. Robitaille</given-names>
           </name>
-          <string-name>Alec L. Robitaille</string-name>
+          <string-name>Alec L. Robitaille (corresponding author)</string-name>
           <email>robit.alec@gmail.com</email>
           <role vocab="https://credit.niso.org" vocab-term="conceptualization" vocab-term-identifier="https://credit.niso.org/contributor-roles/conceptualization/">Conceptualization</role>
           <role vocab="https://credit.niso.org" vocab-term="software" vocab-term-identifier="https://credit.niso.org/contributor-roles/software/">Software</role>
@@ -8498,12 +8656,14 @@ administration</role>
       <aff id="aff-1-nb-article">
         <institution-wrap>
           <institution>Department of Biology, Memorial University of Newfoundland
-and Labrador</institution>
+and Labrador, St. John’s, Newfoundland and Labrador,
+Canada</institution>
         </institution-wrap>
       </aff>
       <aff id="aff-2-nb-article">
         <institution-wrap>
-          <institution>University of Guelph</institution>
+          <institution>Department of Integrative Biology, University of Guelph,
+Guelph, Ontario, Canada</institution>
         </institution-wrap>
       </aff>
       <author-notes>
@@ -8514,7 +8674,7 @@ and Labrador</institution>
       <sec specific-use="notebook-content">
         <code language="r script">targets::tar_source('_targets.R')</code>
         <boxed-text>
-          <preformat>qs2 0.2.1</preformat>
+          <preformat>qs2 0.2.2</preformat>
         </boxed-text>
         <boxed-text>
           <preformat>
@@ -8559,7 +8719,7 @@ Attaching package: 'data.table'</preformat>
     %notin%</preformat>
         </boxed-text>
         <boxed-text>
-          <preformat>Linking to GEOS 3.14.1, GDAL 3.13.1, PROJ 9.8.1; sf_use_s2() is TRUE</preformat>
+          <preformat>Linking to GEOS 3.15.0, GDAL 3.13.3, PROJ 9.9.0; sf_use_s2() is TRUE</preformat>
         </boxed-text>
         <boxed-text>
           <preformat>udunits database from /usr/share/udunits/udunits2.xml</preformat>
@@ -8573,24 +8733,23 @@ Attaching package: 'data.table'</preformat>
           <p>Beyond proximity-based social networks and home range overlap,
     animal telemetry data can also be used to measure intragroup social
     dynamics including individual position within groups, individual and
-    group level movement directions, leadership patterns and lagged
+    group-level movement directions, leadership patterns and lagged
     follower behaviours. We used a scoping review of literature across
     domains, including behavioural ecology, collective movement, and
     GISciences, to identify widely used metrics for measuring intragroup
-    social dynamics that are not openly available in the R programming
+    social dynamics not openly available in the R programming
     language.</p>
         </sec>
         <sec id="results-nb-article">
           <title>1.2 Results</title>
           <p>The scoping review identified a series of metrics for measuring
-    intragroup social dynamics that were both commonly used in the
-    literature and not available in the R programming language at the
-    time of the review. We developed a suite of new functions for the R
-    package {spatsoc} to make these metrics readily available in the R
-    programming language for broader application across study species
-    and systems. We present a case study to illustrate these new
-    functions for measuring intragroup social dynamics with animal
-    telemetry data.</p>
+    intragroup social dynamics commonly used in the literature and not
+    available in the R programming language at the time of the review.
+    We developed a suite of new functions for the R package {spatsoc} to
+    make these metrics readily available in the R programming language
+    for broader application across study species and systems. We present
+    a case study to illustrate these new functions for measuring
+    intragroup social dynamics with animal telemetry data.</p>
         </sec>
         <sec id="conclusions-nb-article">
           <title>1.3 Conclusions</title>
@@ -8599,7 +8758,7 @@ Attaching package: 'data.table'</preformat>
     multifaceted social behaviours in their study systems. Users can now
     start by detecting spatiotemporal groups and analysing social
     networks, then move to investigating the behaviours of individuals,
-    dyads and groups within animal social groups.</p>
+    dyads and groups within animal social populations.</p>
         </sec>
       </sec>
       <sec id="keywords-nb-article">
@@ -8610,14 +8769,14 @@ Attaching package: 'data.table'</preformat>
       </sec>
       <sec id="background-1-nb-article">
         <title>3. Background</title>
-        <p>Many facets of group living need to be considered to better measure
+        <p>Many facets of group living need to be considered to characterize
   animal social systems
   [<xref alt="1" rid="ref-King_2018-nb-article" ref-type="bibr">1</xref>]. Beyond
-  associations, there are additional types of dyadic relationships
-  including genetic, affiliative, agonistic, and cooperative
-  [<xref alt="2" rid="ref-Farine_2015-nb-article" ref-type="bibr">2</xref>]. There
-  are also interactions between spatial phenotypes, social phenotypes,
-  and environments
+  associations, additional types of dyadic relationships including
+  genetic, affiliative, agonistic, and cooperative
+  [<xref alt="2" rid="ref-Farine_2015-nb-article" ref-type="bibr">2</xref>] and the
+  interactions between spatial phenotypes, social phenotypes, and
+  environments
   [<xref alt="3" rid="ref-Webber_2023-nb-article" ref-type="bibr">3</xref>]. Using
   direct observations, researchers have studied intragroup social
   dynamics including social foraging
@@ -8670,12 +8829,12 @@ Attaching package: 'data.table'</preformat>
   Despite the substantive and varied applications of {spatsoc}, users
   lacked sufficient and accessible functionality for measuring the
   behaviour of individuals within social groups.</p>
-        <p>We first conducted a scoping review to identify metrics that were
-  applicable to spatiotemporal data, and focused on dyadic interactions,
-  leadership patterns, and dominance hierarchies. Of the resulting
-  metrics, we selected those with a high evidence of use, and lack of
-  availability in the R programming language, either through R packages
-  or supplemental materials in the literature. Here we present 18 new
+        <p>We first conducted a scoping review to identify metrics applicable
+  to spatiotemporal data focusing on dyadic interactions, leadership
+  patterns, and dominance hierarchies. Of the resulting metrics, we
+  selected those with a high evidence of use, and lack of availability
+  in the R programming language, either through R packages or
+  supplemental materials in the literature. Here we present 19 new
   functions in the R package {spatsoc}
   [<xref alt="29" rid="ref-Robitaille_2019-nb-article" ref-type="bibr">29</xref>]
   for measuring intragroup dynamics. We will demonstrate these new
@@ -8711,8 +8870,8 @@ Attaching package: 'data.table'</preformat>
     Population included terms associated with animals, wildlife and
     ecology. Method included terms associated with data collection and
     data types. Finally, a list of exclusion terms were used to remove
-    clearly irrelevant papers. Each category of terms were combined with
-    OR operators and all four categories of terms were combined with AND
+    irrelevant papers. Each category of terms was combined with OR
+    operators and all four categories of terms were combined with AND
     operators. The resulting set of papers used in further steps was the
     combination of the last iteration of search terms applied to both of
     the Web of Science (using the “TS” field) and Scopus (using the
@@ -8724,11 +8883,8 @@ Attaching package: 'data.table'</preformat>
     [<xref alt="38" rid="ref-VeritasHealthInnovation_2025-nb-article" ref-type="bibr">38</xref>]
     for deduplication, title and abstract screening, full text
     screening, and data extraction.</p>
-          <p>Articles were marked as duplicates using Covidence and manual
-    screening. Covidence detected 799 duplicates based on title, year,
-    volume, and authors, and manual screening identified an additional
-    128 duplicates.</p>
-          <p>Articles were screened out based on the following criteria:</p>
+          <p>Articles were screened based on the following criteria for
+    exclusion:</p>
           <list list-type="bullet">
             <list-item>
               <p>Paper does not describe dyadic or group metric related to
@@ -8756,10 +8912,10 @@ Attaching package: 'data.table'</preformat>
         [<xref alt="43" rid="ref-Bernard_2002-nb-article" ref-type="bibr">43</xref>])</p>
             </list-item>
             <list-item>
-              <p>Paper is not a thesis</p>
+              <p>Paper is a thesis</p>
             </list-item>
             <list-item>
-              <p>Paper is not a book chapter (e.g.
+              <p>Paper is a book chapter (e.g.
         [<xref alt="44" rid="ref-Bernstein_2019-nb-article" ref-type="bibr">44</xref>])</p>
             </list-item>
           </list>
@@ -8771,7 +8927,7 @@ Attaching package: 'data.table'</preformat>
     applicable to animal spatiotemporal movement data. Papers using
     mathematical models or simulations were largely beyond the scope of
     this review but papers were retained when the parameters used as
-    inputs could be applied to spatial temporal data (e.g.
+    inputs could be applied to spatiotemporal data (e.g.
     [<xref alt="46" rid="ref-Long_2015-nb-article" ref-type="bibr">46</xref>]).
     Review papers were read for building the scope of the introduction
     and discussion but not included in data extraction unless they
@@ -8787,8 +8943,8 @@ Attaching package: 'data.table'</preformat>
     required, citations and interpretation. Code availability was
     described including location of code (e.g. Zenodo, or GitHub),
     programming languages and software packages used. The data
-    extraction form is in (Supplement A Table
-    <xref alt="Table S3" rid="suptbl-form-nb-article">Table S3</xref>).</p>
+    extraction form is in Supplement A Table
+    <xref alt="Table S3" rid="suptbl-form-nb-article">Table S3</xref>.</p>
           <p>Metrics identified were aggregated using a manual process to
     identify synonymous terms. This aggregation process was required due
     to variability in defining metrics during data extraction and
@@ -8878,14 +9034,14 @@ count_metric &lt;- counted$count_metric</code>
   <xref alt="55" rid="ref-Lesmerises_2018-nb-article" ref-type="bibr">55</xref>,<xref alt="56" rid="ref-DellaLibera_2023-nb-article" ref-type="bibr">56</xref>]
   (Supplement B
   <xref alt="Table S14" rid="suptbl-defn-fission-nb-article">Table S14</xref>).
-  Definitions of group-level leadership patterns were based on selected
-  measures of leadership including tendency to be at the front of the
-  group [e.g.
+  Definitions of group-level leadership patterns were based on measures
+  of leadership including tendency to be at the front of the group [e.g.
   <xref alt="57" rid="ref-Andrienko_2013-nb-article" ref-type="bibr">57</xref>,<xref alt="58" rid="ref-Perez-Barberia_2018-nb-article" ref-type="bibr">58</xref>,<xref alt="59" rid="ref-Jolles_2018-nb-article" ref-type="bibr">59</xref>],
   directional correlation delay [e.g.
   <xref alt="60" rid="ref-Pettit_2013-nb-article" ref-type="bibr">60</xref>,<xref alt="61" rid="ref-Kano_2021-nb-article" ref-type="bibr">61</xref>],
-  and movement initiations [e.g.
-  <xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>,<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,<xref alt="63" rid="ref-Strandburg-Peshkin_2018-nb-article" ref-type="bibr">63</xref>]
+  and movement initiations
+  [<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,e.g.
+  <xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>,<xref alt="63" rid="ref-Strandburg-Peshkin_2018-nb-article" ref-type="bibr">63</xref>]
   (Supplement B
   <xref alt="Table S13" rid="suptbl-defn-leadership-nb-article">Table S13</xref>).</p>
         <p>Details in the methods and supplemental materials were used to
@@ -9040,6 +9196,103 @@ new_functions[, .(Function, Description)] |&gt;
       </sec>
       <sec id="discussion-case-study-nb-article">
         <title>6. Discussion: case study</title>
+        <p>The expected input data structure for functions in {spatsoc} is a
+  <monospace>data.table</monospace> with columns representing the
+  individual identifiers (e.g. “ID”), the date and time
+  (e.g. “datetime”) and the coordinates (e.g. “X”, “Y”) of each
+  location. Other tabular data formats in R can be converted to
+  <monospace>data.table</monospace> with the function
+  <monospace>as.data.table</monospace>. Many of the functions in
+  {spatsoc} process input data using {data.table}’s modify-by-reference
+  to avoid making copies of input data and, instead, directly adding or
+  updating columns in place. Functions that return the input
+  <monospace>data.table</monospace> with an added column do not need to
+  be reassigned (e.g. <monospace>group_pts</monospace> and
+  <monospace>group_times</monospace>). In contrast, functions that
+  reshape the input data, return aggregated results or require an
+  internal merge need to be reassigned
+  (e.g. <monospace>edge_dist</monospace> and
+  <monospace>centroid_dyad</monospace>). Each function’s documentation
+  describes if it uses modify-by-reference or if its output needs to be
+  reassigned The
+  <ext-link ext-link-type="uri" xlink:href="https://docs.ropensci.org/spatsoc/articles/faq.html">FAQ</ext-link>
+  vignette lists all functions in these two categories and users are
+  encouraged to read more about {data.table}’s modify-by-reference in
+  their vignette about
+  <ext-link ext-link-type="uri" xlink:href="https://r-datatable.com/articles/datatable-reference-semantics.html">Reference
+  Semantics</ext-link>.</p>
+        <sec specific-use="notebook-content">
+          <code language="r script">DT &lt;- tar_read(spatial_groups)
+tinytable::tt(DT[, first(.SD), ID][
+  seq.int(6),
+  .(ID, X, Y, datetime)
+])</code>
+          <fig id="tbl-dt-nb-article">
+            <caption>
+              <p>Table 2: Expected input data structure for {spatsoc}
+    functions: a <monospace>data.table</monospace> with columns
+    representing the individual identifier (“ID”), date and time
+    (“datetime”) and coordinates (“X” and “Y”) of each
+    location.</p>
+            </caption>
+            <table-wrap>
+              <table>
+                <colgroup>
+                  <col width="7%"/>
+                  <col width="12%"/>
+                  <col width="14%"/>
+                  <col width="31%"/>
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>X</th>
+                    <th>Y</th>
+                    <th>datetime</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>A</td>
+                    <td>715851</td>
+                    <td>5505340</td>
+                    <td>2016-11-01 00:00:54</td>
+                  </tr>
+                  <tr>
+                    <td>B</td>
+                    <td>699640</td>
+                    <td>5509638</td>
+                    <td>2016-11-01 00:01:02</td>
+                  </tr>
+                  <tr>
+                    <td>C</td>
+                    <td>710205</td>
+                    <td>5505888</td>
+                    <td>2016-11-01 00:00:44</td>
+                  </tr>
+                  <tr>
+                    <td>D</td>
+                    <td>700875</td>
+                    <td>5490954</td>
+                    <td>2016-11-01 00:00:47</td>
+                  </tr>
+                  <tr>
+                    <td>E</td>
+                    <td>701672</td>
+                    <td>5504286</td>
+                    <td>2016-11-01 00:00:48</td>
+                  </tr>
+                  <tr>
+                    <td>F</td>
+                    <td>705583</td>
+                    <td>5513813</td>
+                    <td>2016-11-01 00:00:48</td>
+                  </tr>
+                </tbody>
+              </table>
+            </table-wrap>
+          </fig>
+        </sec>
         <p>Functions previously available in {spatsoc} can be used to identify
   spatiotemporal grouping, generate distance based edge-lists and
   conduct data-stream permutations (see existing functionality in
@@ -9047,8 +9300,9 @@ new_functions[, .(Function, Description)] |&gt;
   <xref alt="Table S15" rid="suptbl-all-functions-nb-article">Table S15</xref>).
   These functions have allowed users to detect interactions between
   individuals, measure co-occurrence within and across species, and
-  generate social networks from animal telemetry data [e.g.
-  <xref alt="65" rid="ref-Albery_2025-nb-article" ref-type="bibr">65</xref>,<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024-nb-article" ref-type="bibr">35</xref>,<xref alt="66" rid="ref-Merkle_2024-nb-article" ref-type="bibr">66</xref>].</p>
+  generate social networks from animal telemetry data
+  [<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024-nb-article" ref-type="bibr">35</xref>,e.g.
+  <xref alt="65" rid="ref-Albery_2025-nb-article" ref-type="bibr">65</xref>,<xref alt="66" rid="ref-Merkle_2024-nb-article" ref-type="bibr">66</xref>].</p>
         <p>Spatiotemporal grouping can be performed given animal movement
   data, temporal and spatial thresholds, and one of three grouping
   functions: <monospace>group_pts()</monospace>,
@@ -9058,7 +9312,7 @@ new_functions[, .(Function, Description)] |&gt;
   trajectory overlap and home range overlap, respectively.</p>
         <p><monospace>get_geometry()</monospace> is a new helper function
   added to {spatsoc} to provide an alternative interface for providing
-  coordinates and, optionally, coordinate reference system. Instead of
+  coordinates and, optionally, coordinate reference systems. Instead of
   providing the names to columns for the X and Y coordinates using the
   <monospace>coords</monospace> argument, the
   <monospace>get_geometry()</monospace> function adds a simple feature
@@ -9068,15 +9322,15 @@ new_functions[, .(Function, Description)] |&gt;
   geometry method is used by default for all {spatsoc} functions that
   require coordinates when the <monospace>coords</monospace> argument is
   left null. This interface also extends {spatsoc} to allow users to
-  provide coordinates in any of the many coordinate reference systems,
-  both projected and longlat degrees, that the {sf} package supports.
-  The following examples and case study will illustrate the geometry
+  provide coordinates in any coordinate reference systems, including
+  both projected and longlat degrees, supported by the {sf} package. The
+  following examples and case study will illustrate the geometry
   interface throughout.</p>
         <p>For example, the suggested <monospace>group_pts()</monospace>
   workflow with the example data from the package and the
   <monospace>get_geometry()</monospace> helper function to identify
   spatiotemporal groups
-  (<xref alt="Table 2" rid="tbl-group-pts-nb-article">Table 2</xref>):</p>
+  (<xref alt="Table 3" rid="tbl-group-pts-nb-article">Table 3</xref>):</p>
         <sec specific-use="notebook-content">
           <code language="r script"># Load packages
 library(data.table)
@@ -9122,7 +9376,7 @@ tinytable::tt(DT[group %in% sel_groups][order(timegroup)][
 ])</code>
           <fig id="tbl-group-pts-nb-article">
             <caption>
-              <p>Table 2: Spatiotemporal groups measured using
+              <p>Table 3: Spatiotemporal groups measured using
     group_times() and group_pts(). group_times() returns a ‘timegroup’
     column indicating temporal groups within the specified temporal
     threshold. group_pts() returns a ‘group’ column indicating
@@ -9133,11 +9387,11 @@ tinytable::tt(DT[group %in% sel_groups][order(timegroup)][
             <table-wrap>
               <table>
                 <colgroup>
-                  <col width="6%"/>
+                  <col width="7%"/>
                   <col width="29%"/>
-                  <col width="35%"/>
+                  <col width="33%"/>
                   <col width="16%"/>
-                  <col width="10%"/>
+                  <col width="11%"/>
                 </colgroup>
                 <thead>
                   <tr>
@@ -9151,45 +9405,45 @@ tinytable::tt(DT[group %in% sel_groups][order(timegroup)][
                 <tbody>
                   <tr>
                     <td>B</td>
-                    <td>2016-11-08 14:00:43</td>
-                    <td>POINT (697596.8 5510782)</td>
-                    <td>92</td>
-                    <td>1488</td>
+                    <td>2016-12-10 00:00:53</td>
+                    <td>POINT (698300 5511608)</td>
+                    <td>469</td>
+                    <td>1865</td>
                   </tr>
                   <tr>
                     <td>G</td>
-                    <td>2016-11-08 14:00:54</td>
-                    <td>POINT (697598 5510788)</td>
-                    <td>92</td>
-                    <td>1488</td>
+                    <td>2016-12-10 00:00:24</td>
+                    <td>POINT (698279 5511591)</td>
+                    <td>469</td>
+                    <td>1865</td>
+                  </tr>
+                  <tr>
+                    <td>A</td>
+                    <td>2017-01-07 00:00:43</td>
+                    <td>POINT (696489 5506985)</td>
+                    <td>805</td>
+                    <td>805</td>
                   </tr>
                   <tr>
                     <td>H</td>
-                    <td>2017-01-09 06:00:42</td>
-                    <td>POINT (696496.2 5507291)</td>
-                    <td>832</td>
-                    <td>7952</td>
+                    <td>2017-01-07 00:00:21</td>
+                    <td>POINT (696499 5506958)</td>
+                    <td>805</td>
+                    <td>805</td>
                   </tr>
                   <tr>
                     <td>I</td>
-                    <td>2017-01-09 06:00:53</td>
-                    <td>POINT (696495.4 5507274)</td>
-                    <td>832</td>
-                    <td>7952</td>
+                    <td>2017-01-07 00:00:54</td>
+                    <td>POINT (696476 5506985)</td>
+                    <td>805</td>
+                    <td>805</td>
                   </tr>
                   <tr>
-                    <td>B</td>
-                    <td>2017-01-30 18:00:52</td>
-                    <td>POINT (699999.3 5508174)</td>
-                    <td>1087</td>
-                    <td>2415</td>
-                  </tr>
-                  <tr>
-                    <td>G</td>
-                    <td>2017-01-30 18:00:50</td>
-                    <td>POINT (700019.1 5508168)</td>
-                    <td>1087</td>
-                    <td>2415</td>
+                    <td>A</td>
+                    <td>2017-02-26 04:02:47</td>
+                    <td>POINT (706577 5510544)</td>
+                    <td>1364</td>
+                    <td>1364</td>
                   </tr>
                 </tbody>
               </table>
@@ -9198,9 +9452,9 @@ tinytable::tt(DT[group %in% sel_groups][order(timegroup)][
         </sec>
         <p>Users can also measure interindividual distance using the
   <monospace>edge_dist()</monospace> function
-  (<xref alt="Table 3" rid="tbl-edge-dist-nb-article">Table 3</xref>) and identify
+  (<xref alt="Table 4" rid="tbl-edge-dist-nb-article">Table 4</xref>) and identify
   nearest neighbours using <monospace>edge_nn()</monospace> function
-  (<xref alt="Table 4" rid="tbl-edge-nn-nb-article">Table 4</xref>). For
+  (<xref alt="Table 5" rid="tbl-edge-nn-nb-article">Table 5</xref>). For
   example:</p>
         <sec specific-use="notebook-content">
           <code language="r script"># Measure interindividual distance
@@ -9226,7 +9480,7 @@ sel_tg &lt;- distance_edges[, uniqueN(ID1), by = timegroup][between(
 tinytable::tt(distance_edges[timegroup == sel_tg][seq.int(6)])</code>
           <fig id="tbl-edge-dist-nb-article">
             <caption>
-              <p>Table 3: Distance based edge-lists measured using
+              <p>Table 4: Distance based edge-lists measured using
     edge_dist(). Using the ‘timegroup’ column returned by group_times(),
     edge_dist() returns a distance based edge-list where individuals in
     the column ‘ID1’ are within the provided distance threshold from
@@ -9255,40 +9509,40 @@ tinytable::tt(distance_edges[timegroup == sel_tg][seq.int(6)])</code>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>1439</td>
+                    <td>1436</td>
                     <td>B</td>
-                    <td>E</td>
-                    <td>43.84799</td>
+                    <td>H</td>
+                    <td>48.12</td>
                   </tr>
                   <tr>
-                    <td>1439</td>
-                    <td>B</td>
-                    <td>G</td>
-                    <td>41.72540</td>
-                  </tr>
-                  <tr>
-                    <td>1439</td>
+                    <td>1436</td>
                     <td>C</td>
                     <td>NA</td>
                     <td>NA</td>
                   </tr>
                   <tr>
-                    <td>1439</td>
+                    <td>1436</td>
                     <td>E</td>
-                    <td>B</td>
-                    <td>43.84799</td>
+                    <td>G</td>
+                    <td>13.19</td>
                   </tr>
                   <tr>
-                    <td>1439</td>
+                    <td>1436</td>
+                    <td>E</td>
+                    <td>J</td>
+                    <td>12.36</td>
+                  </tr>
+                  <tr>
+                    <td>1436</td>
                     <td>F</td>
                     <td>NA</td>
                     <td>NA</td>
                   </tr>
                   <tr>
-                    <td>1439</td>
+                    <td>1436</td>
                     <td>G</td>
-                    <td>B</td>
-                    <td>41.72540</td>
+                    <td>E</td>
+                    <td>13.19</td>
                   </tr>
                 </tbody>
               </table>
@@ -9313,7 +9567,7 @@ sel_tg &lt;- nn_edges[, uniqueN(ID), by = timegroup][between(V1, 6, 8)][, sample
 tinytable::tt(nn_edges[timegroup == sel_tg][order(NN)][seq.int(6)])</code>
           <fig id="tbl-edge-nn-nb-article">
             <caption>
-              <p>Table 4: Distance based edge-lists measured using
+              <p>Table 5: Distance based edge-lists measured using
     edge_nn(). Using the ‘timegroup’ column returned by group_times(),
     edge_nn() returns a distance based edge-list where individuals in
     the column ‘NN’ are the nearest neighbour to focal individuals in
@@ -9329,7 +9583,7 @@ tinytable::tt(nn_edges[timegroup == sel_tg][order(NN)][seq.int(6)])</code>
                   <col width="17%"/>
                   <col width="7%"/>
                   <col width="7%"/>
-                  <col width="18%"/>
+                  <col width="15%"/>
                 </colgroup>
                 <thead>
                   <tr>
@@ -9341,62 +9595,74 @@ tinytable::tt(nn_edges[timegroup == sel_tg][order(NN)][seq.int(6)])</code>
                 </thead>
                 <tbody>
                   <tr>
-                    <td>1424</td>
-                    <td>J</td>
+                    <td>1436</td>
+                    <td>H</td>
                     <td>B</td>
-                    <td>64.19389</td>
+                    <td>48.12</td>
                   </tr>
                   <tr>
-                    <td>1424</td>
+                    <td>1436</td>
+                    <td>F</td>
+                    <td>C</td>
+                    <td>79.04</td>
+                  </tr>
+                  <tr>
+                    <td>1436</td>
                     <td>G</td>
                     <td>E</td>
-                    <td>20.52638</td>
+                    <td>13.19</td>
                   </tr>
                   <tr>
-                    <td>1424</td>
-                    <td>H</td>
+                    <td>1436</td>
+                    <td>J</td>
                     <td>E</td>
-                    <td>3389.49078</td>
+                    <td>12.36</td>
                   </tr>
                   <tr>
-                    <td>1424</td>
+                    <td>1436</td>
+                    <td>C</td>
+                    <td>F</td>
+                    <td>79.04</td>
+                  </tr>
+                  <tr>
+                    <td>1436</td>
                     <td>I</td>
                     <td>F</td>
-                    <td>43.92168</td>
-                  </tr>
-                  <tr>
-                    <td>1424</td>
-                    <td>B</td>
-                    <td>G</td>
-                    <td>27.13466</td>
-                  </tr>
-                  <tr>
-                    <td>1424</td>
-                    <td>E</td>
-                    <td>G</td>
-                    <td>20.52638</td>
+                    <td>476.25</td>
                   </tr>
                 </tbody>
               </table>
             </table-wrap>
           </fig>
         </sec>
-        <p>Building on these, {spatsoc}’s new functions provide a more
-  detailed measuring of an individual’s behaviour with respect to their
+        <p>Building on these, {spatsoc}’s new functions provide more detailed
+  measures of an individual’s behaviour with respect to their
   conspecifics. We aim to provide users with accessible, flexible
-  functions that will help to identify leader-follower patterns, fission
-  fusion dynamics and potentially dominance behaviours from animal
-  telemetry data in their ecological systems.</p>
+  functions that will help to identify leader-follower patterns,
+  fission-fusion dynamics and potentially dominance behaviours from
+  animal telemetry data in their ecological systems. Sufficient data
+  quality and resolution are a continued consideration when determining
+  if a particular data set is suited to the new functions in {spatsoc}.
+  For example, the directional correlation delay functions
+  <monospace>leader_direction_delay</monospace> and
+  <monospace>edge_delay</monospace> depend on a sufficiently high
+  temporal resolution to capture correlations in lagged movement
+  directions between individuals that are biologically relevant. While
+  the example data used in the case study may not be sufficient for
+  biological interpretation for all functions, it is used for
+  illustrative purposes due to its accessibility in the package. We
+  refer users to the references accompanying each function for more
+  details on ensuring their data is appropriate.</p>
         <sec id="position-within-groups-nb-article">
           <title>6.1 Position within groups</title>
           <p>Extending {spatsoc}’s abilities to identify spatiotemporal
     groups, a new set of functions are now available to measure
-    individuals position relative within spatiotemporal groups. After
+    individual’s relative position within spatiotemporal groups. After
     identifying spatiotemporal groups with e.g.
     <monospace>group_pts()</monospace>, we can measure the group
     centroid, as defined by the mean of individual locations in a group,
     using <monospace>centroid_group()</monospace>
-    (<xref alt="Table 5" rid="tbl-cent-group-nb-article">Table 5</xref>).</p>
+    (<xref alt="Table 6" rid="tbl-cent-group-nb-article">Table 6</xref>).</p>
           <sec specific-use="notebook-content">
             <code language="r script"># Measure group centroids
 centroid_group(DT)</code>
@@ -9413,7 +9679,7 @@ tinytable::tt(group_centroids[group %in% sel_groups][order(timegroup)][
 ])</code>
             <fig id="tbl-cent-group-nb-article">
               <caption>
-                <p>Table 5: Group centroids measured using
+                <p>Table 6: Group centroids measured using
       centroid_group(). Using the ‘group’ column returned by
       group_pts(), centroid_group() returns the column ‘centroid’
       representing the centroid of all individual’s locations in each
@@ -9426,8 +9692,8 @@ tinytable::tt(group_centroids[group %in% sel_groups][order(timegroup)][
                     <col width="6%"/>
                     <col width="15%"/>
                     <col width="10%"/>
-                    <col width="33%"/>
-                    <col width="33%"/>
+                    <col width="32%"/>
+                    <col width="32%"/>
                   </colgroup>
                   <thead>
                     <tr>
@@ -9441,45 +9707,45 @@ tinytable::tt(group_centroids[group %in% sel_groups][order(timegroup)][
                   <tbody>
                     <tr>
                       <td>E</td>
-                      <td>179</td>
-                      <td>5254</td>
-                      <td>POINT (703338 5505255)</td>
-                      <td>POINT (703337.4 5505254)</td>
+                      <td>643</td>
+                      <td>5649</td>
+                      <td>POINT (699652 5508575)</td>
+                      <td>POINT (699641 5508584)</td>
                     </tr>
                     <tr>
                       <td>H</td>
-                      <td>179</td>
-                      <td>5254</td>
-                      <td>POINT (703336.8 5505252)</td>
-                      <td>POINT (703337.4 5505254)</td>
+                      <td>643</td>
+                      <td>5649</td>
+                      <td>POINT (699630 5508593)</td>
+                      <td>POINT (699641 5508584)</td>
                     </tr>
                     <tr>
-                      <td>F</td>
-                      <td>530</td>
-                      <td>6585</td>
-                      <td>POINT (699886.9 5504731)</td>
-                      <td>POINT (699887.1 5504729)</td>
-                    </tr>
-                    <tr>
-                      <td>I</td>
-                      <td>530</td>
-                      <td>6585</td>
-                      <td>POINT (699887.2 5504728)</td>
-                      <td>POINT (699887.1 5504729)</td>
+                      <td>E</td>
+                      <td>1306</td>
+                      <td>6010</td>
+                      <td>POINT (699850 5508282)</td>
+                      <td>POINT (699869 5508297)</td>
                     </tr>
                     <tr>
                       <td>G</td>
-                      <td>1290</td>
-                      <td>7444</td>
-                      <td>POINT (697555.6 5510645)</td>
-                      <td>POINT (697558.2 5510651)</td>
+                      <td>1306</td>
+                      <td>6010</td>
+                      <td>POINT (699889 5508311)</td>
+                      <td>POINT (699869 5508297)</td>
                     </tr>
                     <tr>
-                      <td>H</td>
-                      <td>1290</td>
-                      <td>7444</td>
-                      <td>POINT (697560.7 5510657)</td>
-                      <td>POINT (697558.2 5510651)</td>
+                      <td>B</td>
+                      <td>1313</td>
+                      <td>2671</td>
+                      <td>POINT (700424 5509300)</td>
+                      <td>POINT (700412 5509297)</td>
+                    </tr>
+                    <tr>
+                      <td>G</td>
+                      <td>1313</td>
+                      <td>2671</td>
+                      <td>POINT (700400 5509295)</td>
+                      <td>POINT (700412 5509297)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -9520,7 +9786,7 @@ direction_to_centroid(DT)</code>
       return the columns ‘distance_centroid’ and ‘direction_centroid’
       representing the focal individual’s distance and direction to the
       group centroid. Optionally, the rank distance to the group
-      centroid can be returned by distance_to_centroid() if
+      centroid can be returned by distance_to_centroid() if the argument
       ‘return_rank’ is true.</p>
             </caption>
             <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_dist_dir_cent.png"/>
@@ -9534,7 +9800,7 @@ direction_to_centroid(DT)</code>
     direction of each spatiotemporal group identified by
     <monospace>group_pts()</monospace> using
     <monospace>direction_group()</monospace>
-    (<xref alt="Table 6" rid="tbl-dir-step-group-nb-article">Table 6</xref>).</p>
+    (<xref alt="Table 7" rid="tbl-dir-step-group-nb-article">Table 7</xref>).</p>
           <sec specific-use="notebook-content">
             <code language="r script"># Measure movement direction
 direction_step(DT, id = id)
@@ -9553,7 +9819,7 @@ tinytable::tt(group_directions[ID != 'A' &amp; group %in% sel_groups][order(
 )][, .(ID, timegroup, group, direction, group_direction)])</code>
             <fig id="tbl-dir-step-group-nb-article">
               <caption>
-                <p>Table 6: Individual and group mean directions measured
+                <p>Table 7: Individual and group mean directions measured
       using direction_step() and direction_group(). direction_step()
       returns the column ‘direction’ representing the movement direction
       of each individual to their next relocation. Using the
@@ -9569,8 +9835,8 @@ tinytable::tt(group_directions[ID != 'A' &amp; group %in% sel_groups][order(
                     <col width="7%"/>
                     <col width="17%"/>
                     <col width="11%"/>
-                    <col width="26%"/>
-                    <col width="26%"/>
+                    <col width="24%"/>
+                    <col width="25%"/>
                   </colgroup>
                   <thead>
                     <tr>
@@ -9583,46 +9849,46 @@ tinytable::tt(group_directions[ID != 'A' &amp; group %in% sel_groups][order(
                   </thead>
                   <tbody>
                     <tr>
-                      <td>E</td>
-                      <td>632</td>
-                      <td>5638</td>
-                      <td>-0.6932845 [rad]</td>
-                      <td>-0.6845612 [rad]</td>
+                      <td>C</td>
+                      <td>615</td>
+                      <td>3340</td>
+                      <td>-0.59881 [rad]</td>
+                      <td>-0.2509 [rad]</td>
                     </tr>
                     <tr>
                       <td>H</td>
-                      <td>632</td>
-                      <td>5638</td>
-                      <td>-0.6777254 [rad]</td>
-                      <td>-0.6845612 [rad]</td>
+                      <td>615</td>
+                      <td>3340</td>
+                      <td>-0.10430 [rad]</td>
+                      <td>-0.2509 [rad]</td>
                     </tr>
                     <tr>
                       <td>I</td>
-                      <td>632</td>
-                      <td>5638</td>
-                      <td>-0.6826738 [rad]</td>
-                      <td>-0.6845612 [rad]</td>
+                      <td>615</td>
+                      <td>3340</td>
+                      <td>-0.05483 [rad]</td>
+                      <td>-0.2509 [rad]</td>
                     </tr>
                     <tr>
-                      <td>C</td>
-                      <td>655</td>
-                      <td>655</td>
-                      <td>-3.0112521 [rad]</td>
-                      <td>-2.5355416 [rad]</td>
+                      <td>B</td>
+                      <td>1283</td>
+                      <td>2630</td>
+                      <td>-2.38320 [rad]</td>
+                      <td>-2.4417 [rad]</td>
                     </tr>
                     <tr>
-                      <td>F</td>
-                      <td>655</td>
-                      <td>655</td>
-                      <td>-3.0932093 [rad]</td>
-                      <td>-2.5355416 [rad]</td>
+                      <td>E</td>
+                      <td>1283</td>
+                      <td>2630</td>
+                      <td>-2.10673 [rad]</td>
+                      <td>-2.4417 [rad]</td>
                     </tr>
                     <tr>
                       <td>J</td>
-                      <td>655</td>
-                      <td>655</td>
-                      <td>-1.8377913 [rad]</td>
-                      <td>-2.5355416 [rad]</td>
+                      <td>1283</td>
+                      <td>2630</td>
+                      <td>-2.83945 [rad]</td>
+                      <td>-2.4417 [rad]</td>
                     </tr>
                   </tbody>
                 </table>
@@ -9633,12 +9899,11 @@ tinytable::tt(group_directions[ID != 'A' &amp; group %in% sel_groups][order(
     directions in a group of individuals, using
     <monospace>direction_polarization()</monospace>
     (<xref alt="Figure 2" rid="fig-dir-pol-nb-article">Figure 2</xref>).
-    Polarization is represented on a scale of 0-1 where values near 0
-    indicate that individuals in a group are moving in completely
-    different directions (or “non-aligned”) and values near 1 indicate
-    that individuals are moving in similar directions or (“aligned”).
-    Polarization in the movement direction of groups of animals has been
-    used to study cognition
+    Polarization is on a scale of 0-1 where values near 0 show that
+    individuals in a group are moving in different directions (or
+    “non-aligned”) and values near 1 show that individuals are moving in
+    similar directions or (“aligned”). Polarization in the movement
+    direction of groups of animals has been used to study cognition
     [<xref alt="71" rid="ref-Wang_2022-nb-article" ref-type="bibr">71</xref>],
     learning
     [<xref alt="72" rid="ref-Vega-Trejo_2020-nb-article" ref-type="bibr">72</xref>],
@@ -9786,18 +10051,19 @@ zones &lt;- edge_zones(
             <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_edge_zones.png"/>
           </fig>
         </sec>
-        <sec id="position-relative-to-leader-nb-article">
-          <title>6.4 Position relative to leader</title>
-          <p>After considering how individuals are positioned relative to the
-    group centroid, we can also measure how individuals are positioned
-    relative to the mean group direction. To do so, we first calculate
-    each individual’s movement direction with
-    <monospace>direction_step()</monospace> and the group’s mean
+        <sec id="position-along-group-direction-nb-article">
+          <title>6.4 Position along group direction</title>
+          <p>An individual’s position relative to the mean group direction can
+    be calculated with <monospace>leader_direction_group()</monospace>.
+    We first calculate each individual’s movement direction with
+    <monospace>direction_step()</monospace>, the group’s centroid with
+    <monospace>centroid_group()</monospace> and the group’s mean
     direction with <monospace>direction_group()</monospace>. Then
     <monospace>leader_direction_group()</monospace> rotates the
     coordinate system around the group centroid by the group’s mean
-    direction. The distance along this new axis is the measure of
-    front-back position of an individual within the group
+    direction for each spatiotemporal group. This new axis represents
+    individual’s front-back position within the group along the group’s
+    mean direction
     [<xref alt="57" rid="ref-Andrienko_2013-nb-article" ref-type="bibr">57</xref>,<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>,<xref alt="70" rid="ref-Harel_2021-nb-article" ref-type="bibr">70</xref>]
     (<xref alt="Figure 5" rid="fig-leader-dir-group-nb-article">Figure 5</xref>).
     The rank of individual positions within spatiotemporal groups
@@ -9810,7 +10076,7 @@ direction_step(DT, id = id)
 # Measure mean movement direction of each spatiotemporal group
 direction_group(DT)
 
-# Measure position relative to leader
+# Measure position along group direction
 leader_direction_group(DT, return_rank = TRUE)</code>
           </sec>
           <fig id="fig-leader-dir-group-nb-article">
@@ -9820,13 +10086,12 @@ leader_direction_group(DT, return_rank = TRUE)</code>
       points and grey arrows) with respect to the group centroid and
       mean group direction (large point and black arrow). B) Position
       along the group direction measured using leader_direction_group().
-      Using the ‘direction’ column returned by direction_step(),
-      ‘group_direction’ column returned by direction_group() and
-      ‘centroid’ column returned by centroid_group(),
+      Using the ‘group_direction’ column returned by direction_group()
+      and ‘centroid’ column returned by centroid_group(),
       leader_direction_group() returns a column named
       ‘position_group_direction’ representing the front-back position
       along the mean group direction. Optionally, the rank position
-      along the mean group direction if ‘return_rank’ is
+      along the mean group direction if the argument ‘return_rank’ is
       true.</p>
             </caption>
             <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_pos_group_dir.png"/>
@@ -9851,7 +10116,11 @@ leader_direction_group(DT, return_rank = TRUE)</code>
     [<xref alt="58" rid="ref-Perez-Barberia_2018-nb-article" ref-type="bibr">58</xref>].
     In addition, a user can calculate an individual’s time spent leading
     by calculating the rate each individual was in the first ranked
-    position out of the total observations.</p>
+    position out of the total observations. Other definitions of
+    leadership in the scoping review also include the directional
+    correlation delay, described below, and movement initiations
+    (Supplement B
+    <xref alt="Table S13" rid="suptbl-defn-leadership-nb-article">Table S13</xref>).</p>
           <sec specific-use="notebook-content">
             <code language="r script"># Measure distance to leader
 distance_to_leader(DT)
@@ -9875,16 +10144,17 @@ direction_to_leader(DT)</code>
             <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_dist_dir_leader.png"/>
           </fig>
         </sec>
-        <sec id="fusion-events-nb-article">
-          <title>6.5 Fusion events</title>
-          <p>Fusion events, or temporal periods where two individuals are
-    within a given threshold distance from each other, can be identified
-    using <monospace>fusion_id()</monospace>
+        <sec id="dyadic-fusion-events-nb-article">
+          <title>6.5 Dyadic fusion events</title>
+          <p>Dyadic fusion events, or temporal periods where two individuals
+    are within a given threshold distance from each other, can be
+    identified using <monospace>fusion_id()</monospace>
     (<xref alt="Figure 7" rid="fig-fusion-nb-article">Figure 7</xref>). Given the
-    variability in defining fission fusion dynamics in the literature
+    variability in defining dyadic fission-fusion dynamics in the
+    literature
     (<xref alt="Table S14" rid="suptbl-defn-fission-nb-article">Table S14</xref>),
     the <monospace>fusion_id()</monospace> function flexibly allows
-    users to use specific thresholds and definitions that match their
+    users to set specific thresholds and definitions that match their
     study species and research questions. This will also allow users to
     easily compare their results to previously published work by using
     the same thresholds and definitions. The
@@ -9910,7 +10180,7 @@ direction_to_leader(DT)</code>
             <code language="r script"># Identify dyads
 dyad_id(interindividual_dist, id1 = 'ID1', id2 = 'ID2')
 
-# Identify fusion events
+# Identify dyadic fusion events
 fusion_events &lt;- fusion_id(
   interindividual_dist,
   threshold = spatial_threshold,
@@ -9919,7 +10189,7 @@ fusion_events &lt;- fusion_id(
   allow_split = TRUE
 )
 
-# Measure centroids of fusion events
+# Measure centroids of dyadic fusion events
 centroid_fusion(
   interindividual_dist,
   DT,
@@ -9928,93 +10198,141 @@ centroid_fusion(
           </sec>
           <fig id="fig-fusion-nb-article">
             <caption>
-              <p>Figure 7: A) Example fusion event for individuals ‘J’
-      and ‘C’ with black points representing the centroid of fusion
-      observations returned by centroid_fusion(). B) A fusion event
-      identified using fusion_id. Using the distance based edge-lists
-      measured using edge_dist() and the dyad id returned by dyad_id(),
-      fusion_id() a returns a column named ‘fusionID’ representing the
-      fusion events defined with user specified constraints: the
-      distance threshold (‘threshold’), the minimum number of
-      observations defining a fusion event (‘n_min_length’), the maximum
-      number of missing observations from either individual in a fusion
-      event (‘n_max_missing’) and if a single observation where
-      individuals are beyond the distance threshold should result in a
-      fission event (‘allow_split’). In B), a fusion event is identified
-      for individuals J and C given they are within the distance
-      threshold at timegroups 2, 3, and 4. Individual J is shown at
-      timegroups 1 and 5 with no neighbours within the threshold spatial
-      distance (ID2 is NA).</p>
+              <p>Figure 7: A) Example dyadic fusion event for dyad of
+      individuals ‘J’ and ‘C’ with black points representing the
+      centroid of fusion observations returned by centroid_fusion(). B)
+      A dyadic fusion event identified using fusion_id. Using the
+      distance based edge-lists measured using edge_dist() and the dyad
+      id returned by dyad_id(), fusion_id() a returns a column named
+      ‘fusionID’ representing the dyadic fusion events defined with user
+      specified constraints: the distance threshold (‘threshold’), the
+      minimum number of observations defining a fusion event
+      (‘n_min_length’), the maximum number of missing observations from
+      either individual in a fusion event (‘n_max_missing’) and if a
+      single observation where individuals are beyond the distance
+      threshold should result in a fission event (‘allow_split’). In B),
+      a dyadic fusion event is identified for individuals ‘J’ and ‘C’
+      given they are within the distance threshold at timegroups 2, 3,
+      and 4. Individual ‘J’ is shown at timegroups 1 and 5 with no
+      neighbours within the threshold spatial distance (ID2 is
+      NA).</p>
             </caption>
             <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_fusion_events.png"/>
           </fig>
         </sec>
         <sec id="directional-correlation-delay-nb-article">
           <title>6.6 Directional correlation delay</title>
-          <p>The directional correlation delay
-    [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>], or
-    the temporal delay at which two individual’s movement directions are
-    most similar, can be measured using
-    <monospace>edge_delay()</monospace>
-    (<xref alt="Figure 8" rid="fig-edge-delay-nb-article">Figure 8</xref>). The
-    function measures the similarity of movement directions of the focal
-    individual at time <inline-formula><alternatives><tex-math><![CDATA[t_{0}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub></mml:math></alternatives></inline-formula>
-    and the movement direction’s of a neighbour within a specified
-    temporal window (e.g. <inline-formula><alternatives><tex-math><![CDATA[t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:mrow></mml:math></alternatives></inline-formula>).
-    The temporal delay is the difference in time where the neighbour’s
-    movement directions are most similar to the focal individual’s. The
-    directional correlation delay ranges from negative values indicating
-    the focal individual’s direction is most similar to the neighbour’s
-    previous movement direction to positive values indicating the focal
-    individual’s direction is most similar to the neighbour’s future
-    movement direction. The directional correlation delay can be
-    aggregated to determine mean directional correlation delay using
-    <monospace>leader_edge_delay()</monospace>. The mean directional
-    correlation delay can be used to measure leadership patterns and
-    generate hierarchical leadership networks depending on the study
+          <p>The directional correlation delay can be calculated with
+    <monospace>leader_direction_delay()</monospace> to measure the
+    correlation between movement directions of a focal individual and a
+    neighbour within a specified temporal window
+    [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>]. The
+    directional correlation delay time represents the delay that
+    maximizes the mean directional correlation delay across the sampling
+    period. The delay time can be used to indicate if an individual is
+    leading their neighbour (where the delay time is positive) or
+    following their neighbour (where the delay time is negative). The
+    <monospace>window</monospace> argument controls the number of time
+    steps around the focal time (e.g. <monospace>window = 2</monospace>
+    defines the window to include <inline-formula><alternatives><tex-math><![CDATA[t_{-2}, t_{-1}, t_{0}, t_{1}, t_{2}]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>2</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mrow><mml:mi>−</mml:mi><mml:mn>1</mml:mn></mml:mrow></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>0</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>1</mml:mn></mml:msub><mml:mo>,</mml:mo><mml:msub><mml:mi>t</mml:mi><mml:mn>2</mml:mn></mml:msub></mml:mrow></mml:math></alternatives></inline-formula>).
+    The <monospace>min_nobs</monospace> argument sets the minimum number
+    of valid observations for the focal individual in the temporal
+    window required for each focal observation. The
+    <monospace>splitBy</monospace> argument is used to define sampling
+    periods within which the directional correlation delay and delay
+    time are calculated. <monospace>leader_direction_delay()</monospace>
+    uses the fusion events defined with
+    <monospace>fusion_id()</monospace> to ensure that dyads are within a
+    minimum distance for a specified minimum number of timesteps. The
+    mean directional correlation delay is calculated across all fusion
+    events in the sampling period for each dyad and delay time defined
+    by the <monospace>window</monospace> argument. The directional
+    correlation delay time can be used to measure leadership patterns
+    and generate hierarchical leadership networks depending on the study
     system
-    [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>,<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>,<xref alt="88" rid="ref-Flack_2013-nb-article" ref-type="bibr">88</xref>–<xref alt="90" rid="ref-Akos_2014-nb-article" ref-type="bibr">90</xref>].</p>
+    [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>,<xref alt="88" rid="ref-Flack_2013-nb-article" ref-type="bibr">88</xref>–<xref alt="90" rid="ref-Akos_2014-nb-article" ref-type="bibr">90</xref>].</p>
+          <p>The momentary directional correlation delay is adapted from the
+    global directional correlation delay
+    [<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>] and
+    can be measured with <monospace>edge_delay()</monospace>. In
+    contrast to the global directional correlation delay
+    [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>], the
+    momentary directional correlation delay
+    [<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>]
+    measures the correlation between movement directions within dyads at
+    each time step. The <monospace>edge_delay()</monospace> function
+    uses the fusion events defined with
+    <monospace>fusion_id()</monospace> like
+    <monospace>leader_direction_delay()</monospace> and returns the
+    momentary directional correlation delay time that maximizes the
+    directional correlation delay at each time step. The
+    <monospace>window</monospace> and <monospace>min_nobs</monospace>
+    arguments are shared with
+    <monospace>leader_direction_delay()</monospace>. The momentary
+    leadership index can be calculated from the output of
+    <monospace>edge_delay</monospace> by taking the mean of the
+    directional correlation delay time for each focal individual (ID1)
+    at each time step
+    [<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>].</p>
           <sec specific-use="notebook-content">
-            <code language="r script"># Measure directional correlation delay
+            <code language="r script"># Measure global directional correlation delay
+leader_delay &lt;- leader_direction_delay(
+  edges = fusion_events,
+  DT = DT,
+  window = 3,
+  id = id,
+  min_nobs = 2
+)</code>
+          </sec>
+          <sec specific-use="notebook-content">
+            <code language="r script"># Measure momentary directional correlation delay
 delay &lt;- edge_delay(
   edges = fusion_events,
   DT = DT,
   window = 3,
-  id = id
-)</code>
+  id = id,
+  min_nobs = 2
+)
+
+# Calculate momentary leadership index
+delay[, momentary_leadership_index := mean(direction_delay), 
+      by = .(ID1, timegroup)]</code>
           </sec>
-          <sec specific-use="notebook-content">
-            <code language="r script"># Measure mean directional correlation delay
-leader_delay &lt;- leader_edge_delay(
-  delay,
-  threshold = 0.5
-)</code>
-          </sec>
-          <fig id="fig-edge-delay-nb-article">
+          <fig id="fig-delay-nb-article">
             <caption>
-              <p>Figure 8: A) Example directional correlation delay for
-      focal individual ‘C’ (ID1) and neighbour ‘G’ (ID2) indicating
-      individual ‘C’ had a movement direction most similar to individual
-      ‘G’ at the temporal delay of 0. Using the fusion events identified
+              <p>Figure 8: A) Example global directional correlation
+      delay
+      [<xref alt="23" rid="ref-Nagy_2010-nb-article" ref-type="bibr">23</xref>] for
+      focal individual ‘E’ (ID1) and neighbour ‘H’ (ID2) indicating
+      individual ‘E’ had a movement direction most similar to individual
+      ‘H’ at the temporal delay of 0. Using the fusion events identified
       by fusion_id() and the ‘direction’ column returned by
-      direction_step(), edge_delay() returns a column named
-      ‘direction_delay’ representing the temporal delay at which the
-      focal individual’s movement direction is most similar to their
-      neighbour’s within a temporal window. B) Example movement
-      directions for neighbour ‘G’ in the temporal window of timegroups
-      1-3 (set using argument ‘window’). C) Aggregated directional delay
-      using leader_edge_delay(). Using the ‘direction_delay’ column
-      returned by edge_delay(), the leader_edge_delay() function returns
-      a column named ‘mean_direction_delay_dyad’ representing the mean
-      directional correlation delay between two individuals and a column
-      named ‘mean_direction_delay’ that represents the the mean
-      correlation delay for each focal individual and all observed
-      neighbours. Optionally, a threshold difference in direction can be
-      used to subset the temporal delays included in the calculation of
-      mean directional delay with the argument
-      ‘threshold’.</p>
+      direction_step(), leader_direction_delay() returns a column named
+      ‘direction_cor’ indicating the correlation of directions between
+      ID1 at time <inline-formula><alternatives><tex-math><![CDATA[t]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>t</mml:mi></mml:math></alternatives></inline-formula>
+      and ID2 at time <inline-formula><alternatives><tex-math><![CDATA[t + \tau]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mrow><mml:mi>t</mml:mi><mml:mo>+</mml:mo><mml:mi>τ</mml:mi></mml:mrow></mml:math></alternatives></inline-formula>
+      where <inline-formula><alternatives><tex-math><![CDATA[\tau]]></tex-math><mml:math xmlns:mml="http://www.w3.org/1998/Math/MathML" display="inline"><mml:mi>τ</mml:mi></mml:math></alternatives></inline-formula>
+      represents the temporal delay returned in the column named
+      ‘direction_delay’, and a column named ‘max_direction_cor’
+      indicating the temporal delay that maximizes the mean directional
+      correlation delay. B) Example momentary directional correlation
+      delay
+      [<xref alt="62" rid="ref-Quera_2023-nb-article" ref-type="bibr">62</xref>]
+      for individuals ‘E’ and ‘H’ during four timesteps of a fusion
+      event. Using the fusion events identified by fusion_id() and the
+      ‘direction’ column returned by direction_step(), edge_delay()
+      returns a column named ‘direction_cor’ representing the maximum
+      directional correlation delay at each time step for each dyad and
+      a column named ‘direction_delay’ representing the corresponding
+      temporal delay that maximizes the directional correlation delay at
+      the focal timestep within the temporal window specified by the
+      user. Notably, the momentary directional correlation delay for
+      ID2-ID1 is not the inverse of ID1-ID2, and therefore both
+      individual’s perspectives are returned. The momentary directional
+      correlation delay is calculated in the code example but is not
+      shown here for simplicity.</p>
             </caption>
-            <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_edge_delay.png"/>
+            <graphic mimetype="image" mime-subtype="png" xlink:href="graphics/fig_delay.png"/>
           </fig>
         </sec>
       </sec>
@@ -10030,15 +10348,16 @@ leader_delay &lt;- leader_edge_delay(
   for the R programming language
   [<xref alt="91" rid="ref-RCoreTeam_2025a-nb-article" ref-type="bibr">91</xref>]
   has improved accessibility to methods for spatiotemporal grouping and
-  social network analysis with animal telemetry data [e.g.
-  <xref alt="65" rid="ref-Albery_2025-nb-article" ref-type="bibr">65</xref>,<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024-nb-article" ref-type="bibr">35</xref>,<xref alt="66" rid="ref-Merkle_2024-nb-article" ref-type="bibr">66</xref>].
-  Despite this, proximity based associations are only one dimension and
+  social network analysis with animal telemetry data
+  [<xref alt="30" rid="ref-Bracken_2022-nb-article" ref-type="bibr">30</xref>,<xref alt="35" rid="ref-Heeres_2024-nb-article" ref-type="bibr">35</xref>,e.g.
+  <xref alt="65" rid="ref-Albery_2025-nb-article" ref-type="bibr">65</xref>,<xref alt="66" rid="ref-Merkle_2024-nb-article" ref-type="bibr">66</xref>].
+  Despite this, proximity-based association is only one dimension and
   studying intragroup social dynamics will allow researchers to further
   measure animal social systems. The new functions in {spatsoc} and the
   accompanying case study presented here make openly available a series
-  of metrics that, while commonly used in the literature, have been
-  largely absent from R packages. Paired with the continued development
-  of animal tracking technology
+  of metrics that, while commonly used in the literature, are largely
+  absent from R packages. Paired with the continued development of
+  animal tracking technology
   [<xref alt="15" rid="ref-Nathan_2022-nb-article" ref-type="bibr">15</xref>,<xref alt="92" rid="ref-Beardsworth_2022-nb-article" ref-type="bibr">92</xref>]
   and novel data collection methods
   [<xref alt="93" rid="ref-Koger_2023-nb-article" ref-type="bibr">93</xref>,<xref alt="94" rid="ref-Pedrazzi_2025-nb-article" ref-type="bibr">94</xref>],
@@ -10054,15 +10373,15 @@ leader_delay &lt;- leader_edge_delay(
       This concept can be applied to animal telemetry data by evaluating
       the position of individuals within groups, the individual’s
       arrival timing to forage patches and the characteristics of forage
-      patches. Individuals balance predation risk and foraging success
-      by adjusting their spatial position within groups
+      patches. Individuals balance risk of predation and foraging
+      success by adjusting their spatial position within groups
       [<xref alt="6" rid="ref-Hirsch_2020-nb-article" ref-type="bibr">6</xref>,<xref alt="11" rid="ref-Teichroeb_2015-nb-article" ref-type="bibr">11</xref>],
       and the foraging strategy selected by an individual can be
       influenced by the size of forage patches
       [<xref alt="97" rid="ref-Hansen_2016-nb-article" ref-type="bibr">97</xref>].</p>
           </list-item>
           <list-item>
-            <p>Leader-follower patterns in groups of moving animals can be
+            <p>Leader-follower behaviour in groups of moving animals is
       studied both to determine factors that causally influence
       leadership, and for the influence of leader-follower strategies on
       foraging success and downstream fitness. Applied to animal
@@ -12423,6 +12742,10 @@ count_metric &lt;- counted$count_metric</code>
         [<xref alt="64" rid="ref-Amornbunchornvej_2018-nb-article" ref-type="bibr">64</xref>]
         and R package {mFLICA}
         [<xref alt="116" rid="ref-Amornbunchornvej_2021-nb-article" ref-type="bibr">116</xref>]</p>
+            </list-item>
+            <list-item>
+              <p>StickyDBSCAN provided in code accompanying
+        [<xref alt="56" rid="ref-DellaLibera_2023-nb-article" ref-type="bibr">56</xref>]</p>
             </list-item>
           </list>
           <p>The follow metrics were not selected due to the expected input
