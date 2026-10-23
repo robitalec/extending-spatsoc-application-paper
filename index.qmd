@@ -969,16 +969,17 @@ leadership networks depending on the study system [@Nagy_2010;
 
 The momentary directional correlation delay is adapted from the global
 directional correlation delay [@Quera_2023] and can be measured with
-`edge_delay()`. In contrast to the global directional correlation delay defined
-by @Nagy_2010, @Quera_2023 define a momentary leadership index that uses the
-correlation between movement directions within dyads at each time step. The
-`edge_delay()` function uses the fusion events defined with `fusion_id()` like
-`leader_direction_delay()` and returns the momentary directional correlation
-delay time that maximizes the directional correlation delay at each time step.
-The `window` and `min_nobs` arguments are shared with
-`leader_direction_delay()`. The momentary leadership index is the mean
-directional correlation delay time for the focal individual (ID1) at each time
-step [@Quera_2023].
+`edge_delay()`. In contrast to the global directional correlation delay
+[@Nagy_2010],   the momentary directional correlation delay [@Quera_2023]
+measures the correlation between movement directions within dyads at each time
+step. The `edge_delay()` function uses the fusion events defined with
+`fusion_id()` like `leader_direction_delay()` and returns the momentary
+directional correlation delay time that maximizes the directional correlation
+delay at each time step. The `window` and `min_nobs` arguments are shared with
+`leader_direction_delay()`. The momentary leadership index can be calculated
+from the output of `edge_delay` by taking the mean of the directional
+correlation delay time for each focal individual (ID1) at each time step
+[@Quera_2023].
 
 ```{r}
 #| label: calc-leader-delay
