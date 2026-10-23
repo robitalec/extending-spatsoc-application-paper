@@ -831,7 +831,7 @@ direction_step(DT, id = id)
 # Measure mean movement direction of each spatiotemporal group
 direction_group(DT)
 
-# Measure position relative to leader
+# Measure position along group direction
 leader_direction_group(DT, return_rank = TRUE)
 ```
 
