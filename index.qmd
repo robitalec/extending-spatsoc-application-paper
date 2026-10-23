@@ -1025,14 +1025,15 @@ and ID2 at time $t + \tau$ where $\tau$ represents the temporal delay returned
 in the column named 'direction_delay', and a column named 'max_direction_cor'
 indicating the temporal delay that maximizes the mean directional correlation
 delay. B) Example momentary directional correlation delay [@Quera_2023] for
-individual 'E' (ID1) and neighbour 'H' (ID2) during eight timesteps of a fusion
-event. The column 'direction_cor' is returned Aggregated directional delay using
-leader_edge_delay(). Using the fusion events identified by fusion_id() and the
-'direction' column returned by direction_step(), edge_delay() returns a column
-named 'direction_cor' representing the maximum directional correlation delay at
-each time step and a column named 'direction_delay' representing the
-corresponding temporal delay that maximizes the directional correlation delay at
-the focal timestep within the temporal window specified by the user. The
+individuals 'E' and 'H' during four timesteps of a fusion event. Using the
+fusion events identified by fusion_id() and the 'direction' column returned by
+direction_step(), edge_delay() returns a column named 'direction_cor'
+representing the maximum directional correlation delay at each time step for
+each dyad and a column named 'direction_delay' representing the corresponding
+temporal delay that maximizes the directional correlation delay at the focal
+timestep within the temporal window specified by the user. Notably, the
+momentary directional correlation delay for ID2-ID1 is not the inverse of
+ID1-ID2, and therefore both individual's perspectives are returned. The
 momentary directional correlation delay is calculated in the code example but is
 not shown here for simplicity.](graphics/fig_delay.png){#fig-delay}
 
