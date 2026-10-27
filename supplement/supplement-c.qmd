@@ -53,7 +53,7 @@ functions[, .(Function, Description, Category)] |>
 ```
 
 Description of all functions (new and previously existing) available in the R
-package {spatsoc} categorized by family.
+package spatsoc categorized by family.
 :::
 
 ### Distance, direction and rank distance to group centroid {.unnumbered}

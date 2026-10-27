@@ -120,7 +120,7 @@ Count of software packages used in references screened for full text
 extraction of scoping review
 :::
 
-::: {#suptbl-temp}
+::: {#supfig-temp}
 ```{r}
 #| echo: false
 
@@ -135,7 +135,7 @@ Count of references screened for full text extraction across temporal
 period (1980-2023) of scoping review
 :::
 
-::: {#suptbl-map}
+::: {#supfig-map}
 ```{r}
 #| echo: false
 
