@@ -434,7 +434,6 @@ group_pts(
   DT,
   threshold = spatial_threshold,
   id = id,
-  coords = coords,
   timegroup = 'timegroup'
 )
 ```
