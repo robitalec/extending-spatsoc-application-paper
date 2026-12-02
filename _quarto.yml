@@ -12,7 +12,6 @@ project:
 
 format:
   docx: default
-  jats: default
   html:
     theme:
       dark: darkly
@@ -22,6 +21,3 @@ format:
     code-copy: true
     code-link: true
     code-block-border-left: false
-    comments:
-      hypothesis: true
-  typst: default
