@@ -1,42 +1,42 @@
 ---
 title: Extending the open-source R package {spatsoc} with measures of intragroup social
   dynamics identified by a scoping review
-author:
-  - name: Alec L. Robitaille (corresponding author)
-    orcid: 0000-0002-4706-1762
-    corresponding: true
-    affiliations:
-      - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
-    roles:
-      - Conceptualization
-      - Software
-      - Investigation
-      - Formal analysis
-      - Data Curation
-      - Writing - Original Draft
-      - Writing - Review & Editing
-      - Visualization
-    email: robit.alec@gmail.com
-  - name: Quinn M. R. Webber
-    orcid: 0000-0002-0434-9360
-    corresponding: false
-    affiliations:
-      - Department of Integrative Biology, University of Guelph, Guelph, Ontario, Canada
-    roles:
-      - Conceptualization
-      - Writing - Review & Editing
-  - name: Eric Vander Wal
-    orcid: 0000-0002-8534-4317
-    corresponding: false
-    affiliations:
-      - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
-    roles:
-      - Conceptualization
-      - Methodology
-      - Writing - Review & Editing
-      - Funding acquisition
-      - Project administration
-      - Supervision
+# author:
+#   - name: Alec L. Robitaille (corresponding author)
+#     orcid: 0000-0002-4706-1762
+#     corresponding: true
+#     affiliations:
+#       - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
+#     roles:
+#       - Conceptualization
+#       - Software
+#       - Investigation
+#       - Formal analysis
+#       - Data Curation
+#       - Writing - Original Draft
+#       - Writing - Review & Editing
+#       - Visualization
+#     email: robit.alec@gmail.com
+#   - name: Quinn M. R. Webber
+#     orcid: 0000-0002-0434-9360
+#     corresponding: false
+#     affiliations:
+#       - Department of Integrative Biology, University of Guelph, Guelph, Ontario, Canada
+#     roles:
+#       - Conceptualization
+#       - Writing - Review & Editing
+#   - name: Eric Vander Wal
+#     orcid: 0000-0002-8534-4317
+#     corresponding: false
+#     affiliations:
+#       - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
+#     roles:
+#       - Conceptualization
+#       - Methodology
+#       - Writing - Review & Editing
+#       - Funding acquisition
+#       - Project administration
+#       - Supervision
 plain-language-summary: |
   New functions in the R package {spatsoc} to measure animal behaviour in social groups.
 date: last-modified
@@ -69,6 +69,20 @@ crossref:
 targets::tar_source('_targets.R')
 options(tinytable_format_escape = TRUE)
 ```
+
+Authors: 
+
+- Alec L. Robitaille (corresponding author)
+  - orcid: 0000-0002-4706-1762
+  - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
+  - email: robit.alec@gmail.com
+- Quinn M. R. Webber
+  - orcid: 0000-0002-0434-9360
+  - Department of Integrative Biology, University of Guelph, Guelph, Ontario, Canada
+- Eric Vander Wal
+  - orcid: 0000-0002-8534-4317
+  - Department of Biology, Memorial University of Newfoundland and Labrador, St. John's, Newfoundland and Labrador, Canada
+
 
 # Abstract
 
@@ -1137,6 +1151,7 @@ at <https://doi.org/10.5281/zenodo.19712779>. The data used in this case study
 are included with the package and can be imported with:
 
 ```{r}
+#| label: load-pkgs-and-data
 #| eval: false
 #| echo: true
 
