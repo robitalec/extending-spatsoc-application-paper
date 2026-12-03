@@ -167,7 +167,7 @@ scoping review expands on the review conducted by @Joo_2018 to also include
 metrics that measure group-level dynamics, leadership patterns, and
 lagged-follower behaviours, and to explicitly establish their open source
 availability in the R programming language. We established a list of nine
-benchmark papers (Supplement A Table S @suptbl-benchmark) that were relevant to
+benchmark papers (Supplement A @suptbl-benchmark) that were relevant to
 our objectives and verified whether each paper was indexed in at least one of
 our selected databases (Web of Science and Scopus). We used an iterative search
 method to fine-tune the search terms measuring the total number of papers
@@ -220,7 +220,7 @@ simulation, algorithm, model, or review), study species and study region.
 Metrics discussed in each paper were listed including data input required,
 citations and interpretation. Code availability was described including location
 of code (e.g. Zenodo, or GitHub), programming languages and software packages
-used. The data extraction form is in Supplement A Table @suptbl-form.
+used. The data extraction form is in Supplement A @suptbl-form.
 
 Metrics identified were aggregated using a manual process to identify synonymous
 terms. This aggregation process was required due to variability in defining
